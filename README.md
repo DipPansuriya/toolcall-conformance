@@ -30,3 +30,8 @@ llm-toolcall-check --base-url http://localhost:8080/v1 --model <model> --runs 3 
 For vLLM and SGLang: `ENGINE=vllm modal serve scripts/modal_serve.py` (or `ENGINE=sglang`),
 then point `--base-url` at the printed endpoint. Versions, models and weights are listed in
 Table 2 of the paper.
+
+## License and citation
+
+Paper and data: [CC BY 4.0](LICENSE-CC-BY-4.0.md). Scripts: [MIT](LICENSE). To cite this work, see
+[CITATION.cff](CITATION.cff).
