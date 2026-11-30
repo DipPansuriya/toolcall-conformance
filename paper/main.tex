@@ -5,6 +5,8 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{microtype}
+\usepackage{accsupp}
+\newcommand{\taubench}{\BeginAccSupp{ActualText=tau}$\tau$\EndAccSupp{}-bench}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{url}
@@ -145,7 +147,9 @@ way across runs, we use the most harmful category.
 
 \subsection{Systems and models}
 Table~\ref{tab:setup} lists the servers. Local servers ran on an Apple M4 Pro laptop with 48\,GB of memory; vLLM and
-SGLang ran their official container images on an NVIDIA L40S GPU rented from Modal. Models were Qwen3 4B and 8B,
+SGLang ran their official container images on an NVIDIA L40S GPU rented from Modal. Because GPU time
+was rented, we ran these two servers with one model, Qwen3-8B, whose tool-call format both support natively; the other
+models run on the four local servers. Models were Qwen3 4B and 8B,
 Llama 3.2 3B, Gemma 4 E4B and gpt-oss-20b, chosen because each has a native tool-calling chat template and is popular
 for local use. We used each server's recommended tool-calling configuration: \code{-{}-jinja} for llama.cpp;
 \code{-{}-enable-auto-tool-choice -{}-tool-call-parser hermes -{}-reasoning-parser qwen3} for vLLM; and
@@ -302,7 +306,7 @@ projects. Accepting an option and ignoring it is a choice. A server that does no
 \code{parallel\_tool\_calls} or \code{allowed\_tools} should reject requests that set them, as vLLM, SGLang and LM
 Studio mostly do. This is a small change and turns most of our silent failures into clear rejections.
 
-\paragraph{Implications for evaluation.} Tool-use benchmarks such as BFCL \citep{patil2025bfcl} and $\tau$-bench
+\paragraph{Implications for evaluation.} Tool-use benchmarks such as BFCL \citep{patil2025bfcl} and \taubench{}
 \citep{yao2024taubench} measure models through an API. When that API silently ignores \code{tool\_choice} or leaks
 tool calls into \code{content}, the resulting score mixes model ability with server behavior, as
 \citet{tang2026measuring} also observe. Running a conformance check before an evaluation, and reporting the server and
