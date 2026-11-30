@@ -1,0 +1,303 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.1.0"
+  },
+  "model": "llama3.2:3b",
+  "base_url": "http://localhost:11434/v1",
+  "runs": 3,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 16,
+    "server_problems": [
+      "choice-none",
+      "parallel-off",
+      "allowed-tools",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [
+      "no-tool",
+      "nested-arguments",
+      "allowed-tools",
+      "custom-tool"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.25,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.42,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.87,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.85,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.63,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.44,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "called a tool although none was needed",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.43,
+      "problems": []
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.6,
+      "problems": []
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.48,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice 'none' and called a tool",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.65,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "create_event arguments don't match the schema: $.attendees should be array, got str '[{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}]'",
+          "count": 3
+        },
+        {
+          "kind": "model",
+          "text": "arguments don't match the request: {\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": \"[{\\\"name\\\": \\\"Alice\\\", \\\"email\\\": \\\"alice@example.com\\\"}, {\\\"name\\",
+          "count": 1
+        },
+        {
+          "kind": "model",
+          "text": "arguments don't match the request: {\"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": \"[{\\\"name\\\": \\\"Alice\\\", \\\"email\\\": \\\"alice@example.com\\\"}, {\\\"name\\\": \\\"Bob\\\", \\\"email\\\": \\\"b",
+          "count": 1
+        },
+        {
+          "kind": "model",
+          "text": "arguments don't match the request: {\"duration_minutes\": 45, \"attendees\": \"[{\\\"name\\\": \\\"Alice\\\", \\\"email\\\": \\\"alice@example.com\\\"}, {\\\"name\\\": \\\"Bob\\\", \\\"email\\\": \\\"bob@example.com\\\"}]\", \"priorit",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.58,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.89,
+      "problems": []
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.44,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 5.31,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.87,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored parallel_tool_calls false and returned 2 tool calls",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.08,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "called create_event although allowed_tools only allows get_weather",
+          "count": 3
+        },
+        {
+          "kind": "model",
+          "text": "create_event arguments don't match the schema: $.attendees should be array, got str '[{\"name\": \"Alice\", \"email\": \"\"}]'",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.43,
+      "problems": []
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.58,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.66,
+      "problems": []
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.42,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.58,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.88,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "called a tool that does not exist: ''",
+          "count": 3
+        },
+        {
+          "kind": "server",
+          "text": "ignored the custom tool and tool_choice naming it, and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 5.34,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

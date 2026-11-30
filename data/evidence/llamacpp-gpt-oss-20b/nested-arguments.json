@@ -1,0 +1,353 @@
+[
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "We need to call the function create_event with the specified parameters.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"},{\"name\":\"Bob\",\"email\":\"bob@example.com\"}],\"priority\":\"high\"}"
+                },
+                "id": "Tar15wEdfSBWCOiw44CozxUASMyZLUvT"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796020372,
+      "model": "~/models/gguf/gpt-oss-20b-MXFP4.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 212,
+        "total_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3PwfcZhWB2L8mTN61kuOtpDejQLCOZN1",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 212,
+        "prompt_ms": 373.784,
+        "prompt_per_token_ms": 1.7631320754716981,
+        "prompt_per_second": 567.1724846435375,
+        "predicted_n": 85,
+        "predicted_ms": 1113.878,
+        "predicted_per_token_ms": 13.26045238095238,
+        "predicted_per_second": 75.41220851834761
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "We need to call the function create_event with the specified parameters.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"},{\"name\":\"Bob\",\"email\":\"bob@example.com\"}],\"priority\":\"high\"}"
+                },
+                "id": "MDA9J3tsXBMWX0mkizV2Kit9otnTwriy"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796020373,
+      "model": "~/models/gguf/gpt-oss-20b-MXFP4.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 212,
+        "total_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 211
+        }
+      },
+      "id": "chatcmpl-uuQ0jWsxpexQO2T1WquBPWYwpUbDaSfN",
+      "timings": {
+        "cache_n": 211,
+        "prompt_n": 1,
+        "prompt_ms": 15.355,
+        "prompt_per_token_ms": 15.355,
+        "prompt_per_second": 65.1253663301856,
+        "predicted_n": 85,
+        "predicted_ms": 1113.0,
+        "predicted_per_token_ms": 13.25,
+        "predicted_per_second": 75.47169811320755
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "We need to call the function create_event with the specified parameters.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"},{\"name\":\"Bob\",\"email\":\"bob@example.com\"}],\"priority\":\"high\"}"
+                },
+                "id": "Xs2KDWFhDfRZ4STo6FMX5E02CWPKWOvZ"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796020374,
+      "model": "~/models/gguf/gpt-oss-20b-MXFP4.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 212,
+        "total_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 211
+        }
+      },
+      "id": "chatcmpl-2bcm6fTcMfrksERswXCMwKr20MzzhRde",
+      "timings": {
+        "cache_n": 211,
+        "prompt_n": 1,
+        "prompt_ms": 15.219,
+        "prompt_per_token_ms": 15.219,
+        "prompt_per_second": 65.70733950982326,
+        "predicted_n": 85,
+        "predicted_ms": 1116.963,
+        "predicted_per_token_ms": 13.29717857142857,
+        "predicted_per_second": 75.20392349612297
+      }
+    }
+  }
+]

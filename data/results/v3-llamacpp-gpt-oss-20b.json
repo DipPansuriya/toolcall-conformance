@@ -1,0 +1,276 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.1.0"
+  },
+  "model": "gpt-oss-20b",
+  "base_url": "http://localhost:8080/v1",
+  "runs": 3,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 16,
+    "server_problems": [
+      "choice-named",
+      "allowed-tools",
+      "allowed-required",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [
+      "parallel",
+      "parallel-streaming"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.7,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.27,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 1.61,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "expected calls for Paris and Tokyo, got 1 call(s): ['paris']",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 1.55,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "expected calls for Paris and Tokyo, got 1 call(s): ['paris']",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 3.57,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.46,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.68,
+      "problems": []
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 3.19,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "called a different tool than the one tool_choice named",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.3,
+      "problems": []
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 3.76,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.73,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 5.76,
+      "problems": []
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.32,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 14.67,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.64,
+      "problems": []
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 6.26,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "called create_event although allowed_tools only allows get_weather",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.93,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "called a tool outside allowed_tools",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.96,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.23,
+      "problems": []
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.48,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 3.8,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.01,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 500: {\"error\":{\"code\":500,\"message\":\"Failed to parse tools: Unsupported tool type: {\\\"type\\\":\\\"custom\\\",\\\"custom\\\":{\\\"name\\\":\\\"run_sql\\\",\\\"description\\\":\\\"Run a SQL query; the input is the query\\\"}}; tools = [\\n  {\\n    \\\"type\\\": \\\"custom\\\",\\n    \\\"custom\\\": {\\n      \\\"name\\\": \\\"run_sql\\\",\\n      \\\"description\\\": \\\"Run a SQL query; the input is the query\\\"\\n    }\\n  }\\n]\",\"type\":\"server_error\"}}",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 14.63,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

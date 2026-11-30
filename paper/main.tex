@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\emergencystretch=3em
+\frenchspacing
+\setlist{nosep}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\B}{\textbf{B}}
+\newcommand{\Sx}{\textbf{S}}
+\newcommand{\C}{\textbf{C}}
+\newcommand{\R}{\textbf{R}}
+
+\title{``OpenAI-Compatible'' Is Not Compatible:\\
+A Conformance Study of Tool Calling in Open LLM Inference Servers}
+\author{Dip Pansuriya\\\small Independent researcher\\\small\texttt{dip.pansuriya93@gmail.com}}
+\date{DRAFT --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Open-weight models are usually served behind inference servers that advertise an ``OpenAI-compatible'' Chat
+Completions API, and agent frameworks rely on that promise when they send tool definitions and tool-calling options.
+We test the promise directly. We derive 23 black-box checks from the documented tool-calling contract, separate
+failures caused by the server from failures caused by the model, and run the suite against six widely used servers
+(vLLM, SGLang, llama.cpp, Ollama, LM Studio and mlx-lm) with four model families, for 17 server--model
+configurations, plus OpenAI's own API as a reference. OpenAI's API passes every check. Every open configuration fails
+between 3 and 23 checks for reasons attributable to the server. Of the 95 server failures that remain after excluding
+one configuration with an unsupported output format, 64\% are \emph{silent}: the server returns HTTP 200 and
+quietly does something other than what the request asked, such as ignoring \code{tool\_choice},
+\code{parallel\_tool\_calls} or \code{allowed\_tools}, while only 24\% are explicit rejections. Most failures concern
+features that OpenAI shipped in 2023 and 2024, not recent additions. Serving OpenAI's own open-weight model,
+gpt-oss-20b, does not help: it still fails 5 to 23 checks depending on the server. We release the checker, every
+request and response, and the scripts that produce our tables.
+\end{abstract}
+
+\section{Introduction}
+
+``OpenAI-compatible'' has become the default interface for serving language models. vLLM, SGLang, llama.cpp,
+Ollama, LM Studio and mlx-lm all expose \code{/v1/chat/completions}, and agent frameworks, coding assistants and
+evaluation harnesses switch between a hosted model and a local one by changing a base URL. For plain text generation
+the promise mostly holds. Tool calling is different: the request carries a schema for each tool and options that
+constrain the model (\code{tool\_choice}, \code{parallel\_tool\_calls}, \code{strict}, \code{allowed\_tools}), and
+the response must carry structured \code{tool\_calls} rather than text. Each of these is a place where a server can
+deviate.
+
+A deviation is most harmful when it is silent. If a server rejects \code{tool\_choice: "none"} with HTTP 400, the
+application author learns about it on the first request. If the server accepts the option, ignores it and lets the
+model call a tool anyway, the application keeps running with the wrong behavior, and a benchmark run on that server
+scores the model for a failure the model did not make. Recent work has shown that the serving stack can confound
+tool-use evaluation \citep{tang2026measuring}; we ask a narrower and more measurable question: \emph{for each part of
+the documented tool-calling contract, which servers honor it, and how do they fail when they do not?}
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A specification-derived suite of 23 black-box checks covering the Chat Completions tool-calling contract,
+        including streaming, parallel calls, every \code{tool\_choice} form, \code{parallel\_tool\_calls},
+        structured output, \code{strict} schemas, \code{allowed\_tools}, custom tools and the deprecated
+        \code{functions} interface (\S\ref{sec:method}).
+  \item An attribution rule that labels each failure as a \emph{server} problem or a \emph{model} problem, so that
+        results are not confounded by small or quantized models (\S\ref{sec:attribution}).
+  \item A measurement of six servers and four model families (17 configurations) against OpenAI's API, with a
+        failure taxonomy showing that most server failures are silent and concern long-established features
+        (\S\ref{sec:results}).
+  \item An open artifact: the checker (\code{llm-toolcall-check} on PyPI), all raw request/response pairs, and the
+        scripts that regenerate every number in this paper.
+\end{itemize}
+
+\section{Background: the tool-calling contract}
+\label{sec:background}
+
+OpenAI's Chat Completions API accepts a list of \code{tools}, each a function with a name, a description and a JSON
+Schema for its \code{parameters}. The model answers either with text or with \code{tool\_calls}, each carrying an id,
+the function name and a JSON string of arguments. The caller runs the tool and returns the result in a message with
+role \code{tool}. Requests can constrain this behavior. Table~\ref{tab:features} lists the options we test and when
+OpenAI introduced them, taken from OpenAI's API changelog \citep{openai-changelog}.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Option & Meaning & Introduced \\
+\midrule
+\code{tools}, \code{tool\_choice} \code{auto}/\code{none}/named & which tool, if any, may be called & Nov 2023 \\
+\code{functions}, \code{function\_call} & original interface, deprecated for \code{tools} & Jun 2023; deprecated Nov 2023 \\
+\code{tool\_choice: "required"} & the model must call some tool & Apr 2024 \\
+\code{parallel\_tool\_calls: false} & at most one call per turn & Jun 2024 \\
+\code{response\_format} \code{json\_schema}, \code{strict} & output or arguments must match a schema & Aug 2024 \\
+custom tools (\code{type: "custom"}) & free-form tool input & Aug 2025 \\
+\code{tool\_choice} \code{allowed\_tools} & restrict calls to a subset of tools & Aug 2025 \\
+\bottomrule
+\end{tabular}}
+\caption{Tool-calling options covered by the suite. Dates are from OpenAI's changelog and launch post (June 13, 2023
+for \code{functions}); custom tools and \code{allowed\_tools} first appear in the official Python SDK on August 7,
+2025, with GPT-5.}
+\label{tab:features}
+\end{table}
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Checks}
+Each check sends one request and inspects the response, or, for \code{tool-result}, a two-turn exchange. The 23
+checks are: \code{single}, \code{streaming}, \code{parallel}, \code{parallel-streaming}, \code{tool-result},
+\code{no-tool}, \code{choice-auto}, \code{choice-required}, \code{choice-named}, \code{choice-none},
+\code{no-tools-given}, \code{parallel-off}, \code{nested-arguments}, \code{unicode} (non-ASCII arguments, streamed),
+\code{structured-output}, \code{strict}, \code{tool-name} (a name containing dashes), \code{no-parameters} (a tool
+whose \code{parameters} field is omitted), \code{result-parts} (a tool result given as content parts),
+\code{allowed-tools}, \code{allowed-required}, \code{custom-tool} and \code{legacy-functions}. Every response is also
+scanned for raw template tokens such as \code{<tool\_call>} or \code{<|channel|>}, which show that the server's
+output parser missed a tool call or a reasoning block. Each check runs three times; a check passes only if all three
+runs pass.
+
+\subsection{Server or model?}
+\label{sec:attribution}
+Small local models make mistakes that have nothing to do with the server, so a raw pass rate would mostly measure the
+model. We therefore label each failure. A failure is a \emph{server} failure when the server broke the documented
+contract regardless of what the model generated: it rejected or crashed on a valid request; returned a tool call as
+text in \code{content}; leaked template markup; returned the wrong tool type; or let the model violate a constraint
+that the request imposed and that the server is responsible for enforcing (for example, a tool call returned despite
+\code{tool\_choice: "none"}, two calls despite \code{parallel\_tool\_calls: false}, or a call to a tool outside
+\code{allowed\_tools}). A failure is a \emph{model} failure when the server did its job but the model chose badly:
+for instance, it made one call where two were expected under \code{tool\_choice: "auto"}, or produced arguments that
+do not match the schema when \code{strict} was not requested. Only server failures are counted in our results. Model
+failures are reported in the released data.
+
+\subsection{Failure categories}
+We sort server failures into four categories, ordered from most to least harmful:
+\B\ \emph{broken output} (a tool call returned as text, leaked markup, a lost call or a wrong type);
+\Sx\ \emph{silently ignored} (HTTP 200 but the request option had no effect);
+\C\ \emph{crash} (HTTP 5xx, or a template error surfaced as a non-4xx status, on a valid request);
+\R\ \emph{clear rejection} (HTTP 4xx, or 501, naming the unsupported option). When a check fails in more than one
+way across runs, we use the most harmful category.
+
+\subsection{Systems and models}
+Table~\ref{tab:setup} lists the servers. Local servers ran on an Apple M4 Pro laptop with 48\,GB of memory; vLLM and
+SGLang ran their official container images on an NVIDIA L40S GPU rented from Modal. Models were Qwen3 4B and 8B,
+Llama 3.2 3B, Gemma 4 E4B and gpt-oss-20b, chosen because each has a native tool-calling chat template and is popular
+for local use. We used each server's recommended tool-calling configuration: \code{-{}-jinja} for llama.cpp;
+\code{-{}-enable-auto-tool-choice -{}-tool-call-parser hermes -{}-reasoning-parser qwen3} for vLLM; and
+\code{-{}-tool-call-parser qwen -{}-reasoning-parser qwen3} for SGLang. All runs used temperature 0, except on reasoning models of the OpenAI API, which reject it; there the client omits
+the field (and sends \code{max\_completion\_tokens} instead of \code{max\_tokens}) and records the adjustment. Runs
+took place in November 2026.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Server & Version & Hardware & Models & Weights \\
+\midrule
+vLLM & 0.34.0 & L40S & Qwen3-8B & BF16 \\
+SGLang & 0.5.23 & L40S & Qwen3-8B & BF16 \\
+llama.cpp & build 12774 & M4 Pro & Qwen3-4B, Llama 3.2 3B, Gemma 4 E4B, gpt-oss-20b & Q4\_K\_M, Q4\_K\_M, Q4\_0, MXFP4 \\
+Ollama & 0.40.19 & M4 Pro & same four & Q4\_K\_M, Q4\_K\_M, NVFP4, MXFP4 \\
+LM Studio & 0.4.29 & M4 Pro & same four & MLX 4-bit, Q4\_K\_M, MLX 4-bit, MXFP4 \\
+mlx-lm & 0.32.2 & M4 Pro & Qwen3-4B, Gemma 4 E4B, gpt-oss-20b & MLX 4-bit, 4-bit, MXFP4-Q8 \\
+OpenAI API & --- & --- & gpt-5-mini, gpt-4.1-mini & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Systems under test. 17 server--model configurations in total. Weights are listed in model order. LM Studio
+runs the MLX-format models on its MLX engine and the GGUF models on its llama.cpp engine.}
+\label{tab:setup}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall}
+OpenAI's API passes all 23 checks with gpt-5-mini. With gpt-4.1-mini it passes 22; the remaining check,
+\code{custom-tool}, is rejected with a clear HTTP 400 because OpenAI documents custom tools as available only for
+GPT-5 models. No open configuration comes close. Table~\ref{tab:configs} shows the number of server failures per
+configuration: the best (llama.cpp with Gemma 4 or Llama 3.2) fail 3 checks, and the worst (mlx-lm with gpt-oss-20b)
+fails all 23.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Server & Qwen3 (4B/8B) & Llama 3.2 3B & Gemma 4 E4B & gpt-oss-20b \\
+\midrule
+vLLM 0.34.0      & 5 (8B) & --- & --- & --- \\
+SGLang 0.5.23    & 5 (8B) & --- & --- & --- \\
+llama.cpp        & 4 & 3 & 3 & 5 \\
+Ollama 0.40.19   & 9 & 5 & 8 & 7 \\
+LM Studio 0.4.29 & 7 & 5 & 7 & 5 \\
+mlx-lm 0.32.2    & 9 & --- & 8 & 23 \\
+\midrule
+OpenAI API & \multicolumn{4}{c}{0 (gpt-5-mini); 0 (gpt-4.1-mini, custom tools documented as GPT-5 only)} \\
+\bottomrule
+\end{tabular}
+\caption{Server-attributed failures out of 23 checks (three runs each). ``---'': not run.}
+\label{tab:configs}
+\end{table}
+
+\subsection{Most failures are silent}
+Across the 17 configurations we observe 118 server failures. 23 of them come from a single configuration (mlx-lm
+with gpt-oss-20b), where the server does not parse gpt-oss's ``harmony'' output format at all; this is a known gap
+\citep{mlxlm-875,mlxlm-2049}, and we exclude it from the aggregates below so that it does not dominate them. Of the
+remaining 95 failures, 61 (64\%) are silently ignored options, 6 (6\%) are broken output, 5 (5\%) are crashes and
+only 23 (24\%) are clear rejections.
+
+\subsection{Failures concern old features}
+One might expect conformance gaps to be limited to features that OpenAI added recently. They are not. Of the 95
+failures, 40 concern features introduced in 2023 or 2024 (excluding the deprecated \code{functions} interface), and
+35 of those 40 are silent or broken output. Table~\ref{tab:matrix} shows, for each server, the worst outcome on each
+check across the models we ran.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llcccccc}
+\toprule
+Check & Since & llama.cpp & LM Studio & mlx-lm & Ollama & SGLang & vLLM \\
+\midrule
+\code{choice-none}       & 2023 & \B  & .   & \Sx & \Sx & .   & \B \\
+\code{choice-named}      & 2023 & \Sx & \R  & \Sx & \Sx & .   & . \\
+\code{no-parameters}     & 2023 & .   & .   & .   & \B  & .   & . \\
+\code{choice-required}   & 2024 & .   & \Sx & \Sx & \Sx & .   & . \\
+\code{parallel-off}      & 2024 & \Sx & \Sx & \Sx & \Sx & \Sx & . \\
+\code{structured-output} & 2024 & .   & .   & \Sx & \R  & .   & . \\
+\code{allowed-tools}     & 2025 & \Sx & \R  & \Sx & \Sx & \R  & \R \\
+\code{allowed-required}  & 2025 & \Sx & \R  & \Sx & \Sx & \R  & \R \\
+\code{custom-tool}       & 2025 & \C  & \R  & \B  & \Sx & \R  & \R \\
+\code{legacy-functions}  & depr. & \Sx & \Sx & \Sx & \Sx & \Sx & \Sx \\
+\bottomrule
+\end{tabular}
+\caption{Worst server outcome per check across models (mlx-lm with gpt-oss-20b excluded). \B\ broken output,
+\Sx\ silently ignored, \C\ crash, \R\ clear rejection, ``.'' pass on every model. The 13 checks not shown pass on
+every server.}
+\label{tab:matrix}
+\end{table}
+
+Some patterns are worth stating plainly:
+\begin{itemize}
+  \item \code{parallel\_tool\_calls: false} is silently ignored by five of six servers. Only vLLM enforces it.
+  \item The deprecated \code{functions}/\code{function\_call} interface is silently ignored by every server on every
+        model. OpenAI still honors it.
+  \item \code{tool\_choice: "none"} fails on four of six servers. On llama.cpp and vLLM the model's tool call leaks
+        into \code{content} as raw \code{<tool\_call>} markup; on Ollama and mlx-lm the model calls the tool anyway.
+  \item The servers differ in style. vLLM, SGLang and LM Studio mostly reject what they do not support. Ollama and
+        mlx-lm accept almost everything and act on little of it.
+\end{itemize}
+
+\subsection{Failures follow the server, not the model}
+For a given server, the set of failing checks is largely stable across model families. LM Studio rejects every object
+form of \code{tool\_choice} with \emph{``Invalid tool\_choice type: `object'{}''} on all four models, whether it runs
+them on its MLX engine (Qwen3, Gemma 4) or its llama.cpp engine (Llama 3.2, gpt-oss), which places the gap in its
+API layer rather than in either engine. Ollama ignores \code{tool\_choice} \code{required}, named and \code{none} on
+Qwen3, Gemma 4 and gpt-oss alike. The exceptions are informative: llama.cpp enforces a named \code{tool\_choice} on
+three models but, on gpt-oss-20b, returns a call to a \emph{different} tool (\code{create\_event} when
+\code{get\_weather} was named), which suggests that its constraint does not reach the harmony format.
+
+\subsection{OpenAI's own open model does not fix it}
+If failures were caused by models trained on a different tool-calling convention, a model trained by the API's
+author should do better. gpt-oss-20b is OpenAI's open-weight model. Served locally, it has 7 server failures on
+Ollama, 5 on llama.cpp, 5 on LM Studio, and 23 on mlx-lm. The contract is broken by the serving layer, whatever model
+sits behind it.
+
+\subsection{Case studies}
+\paragraph{Leaked markup under \code{tool\_choice: "none"} (vLLM, llama.cpp).} Asked not to call tools, Qwen3 emits
+a tool call anyway. vLLM 0.34.0 returns it verbatim in \code{content}:
+\code{<tool\_call>\{"name": "get\_weather", "arguments": \{"city": "Paris"\}\}</tool\_call>}. A client that displays
+\code{content} shows this to the user; one that parses \code{tool\_calls} sees nothing. A server-side fix is to omit
+the tools from the prompt when \code{tool\_choice} is \code{none}. We implemented this in mlx-lm
+(pull request \#2116, by the author) and verified with the suite that it fixes \code{choice-none} without changing
+any other result.
+
+\paragraph{Lost call for a tool without \code{parameters} (Ollama).} OpenAI's schema makes \code{parameters}
+optional. When it is omitted, Ollama returns neither a tool call nor any text with Qwen3 4B, while the same request
+with an empty schema works.
+
+\paragraph{Crash on a custom tool (llama.cpp).} A request containing a tool of type \code{custom} gets HTTP 500,
+\emph{``Failed to parse tools: Unsupported tool type''}. The message is clear, but the status code tells clients that
+the server failed, not that the request used an unsupported feature, and retrying will never help.
+
+\paragraph{Structured output unavailable (Ollama).} For Gemma 4 E4B, Ollama answers a
+\code{json\_schema} \code{response\_format} with HTTP 501 \emph{``structured output is unavailable''}, while the same request works with the
+other three models. This is a clear rejection, but a model-dependent one, so it may surface only after a model swap.
+
+\paragraph{Unconstrained arguments under \code{tool\_choice: "required"} (SGLang).} SGLang forces a tool call but not
+schema-valid arguments: Qwen3-8B returned \code{\{\}} for a tool whose schema requires \code{city}. Removing only the
+tool's description changed the output to \code{\{"city": "Paris"\}}, which could not happen if decoding were
+constrained to the schema. vLLM, given the same request, produced valid arguments. Because OpenAI guarantees
+schema-valid arguments only with \code{strict: true}, we count this as a model failure, not a server failure, but it
+is a behavioral difference that applications moving between servers will notice.
+
+\section{Discussion}
+
+\paragraph{Silent acceptance is the core problem.} Missing features are unavoidable in fast-moving open-source
+projects. Accepting an option and ignoring it is a choice. A server that does not implement
+\code{parallel\_tool\_calls} or \code{allowed\_tools} should reject requests that set them, as vLLM, SGLang and LM
+Studio mostly do. This is a small change and turns most of our silent failures into clear rejections.
+
+\paragraph{Implications for evaluation.} Tool-use benchmarks such as BFCL \citep{patil2025bfcl} and $\tau$-bench
+\citep{yao2024taubench} measure models through an API. When that API silently ignores \code{tool\_choice} or leaks
+tool calls into \code{content}, the resulting score mixes model ability with server behavior, as
+\citet{tang2026measuring} also observe. Running a conformance check before an evaluation, and reporting the server and
+version, is cheap.
+
+\paragraph{Recommendations.} For server maintainers: reject what you do not implement; return 4xx, not 5xx, for
+unsupported tool types; test \code{tool\_choice} \code{none}/\code{required}/named and
+\code{parallel\_tool\_calls} in CI. For application authors: do not assume that a request option is honored; check
+the server you deploy with the model you deploy.
+
+\section{Threats to validity}
+\begin{itemize}
+  \item \emph{Model size.} We use small, quantized models for local servers. Our attribution rule is designed to
+        exclude model mistakes, but a larger model could change whether a server-side gap is visible: for example,
+        a model that only ever makes one call ``passes'' \code{parallel-off} by default, so some passes understate
+        server gaps.
+  \item \emph{Attribution.} Some labels require judgment, especially for constraints that the server could enforce
+        through constrained decoding. We release every request and response so that others can re-label them.
+  \item \emph{Versions.} Servers change quickly. All results are tied to the versions in Table~\ref{tab:setup}; the
+        suite can be re-run in minutes.
+  \item \emph{Configuration.} We used each server's documented tool-calling flags. Other flags or chat templates may
+        change individual results.
+  \item \emph{Reference.} OpenAI's API is the reference for the contract it defines, but its models are not the
+        models we serve locally, so the baseline shows that the contract can be met, not how a given open model would
+        behave on OpenAI's servers.
+\end{itemize}
+
+\section{Related work}
+\citet{tang2026measuring} show that the serving stack can confound local tool-use evaluation, using a tool-acceptance
+probe and a coding agent on Ollama, llama.cpp, vLLM and SGLang. We share their motivation and complement it with a
+check-by-check conformance suite, two more servers, an explicit server/model attribution rule, a failure taxonomy and
+a reference baseline. \citet{liu2025firstlook} study bugs in LLM inference engines from issue trackers;
+\citet{zhao2026fuzzing} fuzz serving systems for vulnerabilities; \citet{liu2026conversation} test silent information
+loss when translating between LLM APIs; and \citet{stenstrom2026ibib} argue that enterprise AI should be measured by
+serving route rather than model name. Structured generation engines such as XGrammar \citep{dong2024xgrammar} and
+benchmarks such as JSONSchemaBench \citep{geng2025jsonschemabench} study schema-constrained decoding, which several of
+our checks depend on. \citet{santosgrueiro2026smuggling} show that tool-call parsing can be attacked, which makes
+leaked or misparsed tool calls a security concern as well as a correctness one. Tool-use benchmarks
+\citep{patil2025bfcl,yao2024taubench} evaluate models; we evaluate the servers they run behind. vLLM
+\citep{kwon2023vllm} and SGLang \citep{zheng2024sglang} describe two of the systems we test.
+
+\section{Conclusion}
+``OpenAI-compatible'' currently means compatible for text and partly compatible for tools. Every open server we
+tested breaks the tool-calling contract in at least three places, most often by silently ignoring options that OpenAI
+has supported since 2023 or 2024. The fixes are mostly small, and a conformance suite makes them easy to verify. We
+hope that publishing one, with the evidence behind every result, helps the ecosystem close the gap.
+
+\section*{Artifact availability}
+The checker is available as \code{llm-toolcall-check} on PyPI and at
+\url{https://github.com/DipPansuriya/llm-toolcall-check}. Raw request/response pairs for every check and run, result
+files and the scripts that produce our tables are at \textit{TODO: public data repository URL}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

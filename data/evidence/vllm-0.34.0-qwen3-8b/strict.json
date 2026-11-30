@@ -1,0 +1,287 @@
+[
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-ad3c6b162ea8bede",
+      "object": "chat.completion",
+      "created": 1796017093,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-a20bfe5e65ba7a56",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris, France, and they want it in Celsius. Let me check the tools provided. There's a function called get_weather that takes city and unit parameters. The city parameter requires the city name, and the unit can be celsius or fahrenheit. The user specified Paris, France, but the function just needs the city name. However, they mentioned the country code FR. Wait, the function's description says \"city name only, for example Paris.\" So maybe the country code isn't needed here. The user might have included it for clarity, but the function doesn't require it. I should just use Paris as the city. The unit is specified as celsius, so that's straightforward. I need to make sure the arguments are correctly formatted. Let me structure the tool call with name get_weather and arguments city: Paris, unit: celsius. That should do it.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 209,
+        "total_tokens": 428,
+        "completion_tokens": 219,
+        "completion_tokens_details": {
+          "reasoning_tokens": 189
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-98690b493c261902",
+      "object": "chat.completion",
+      "created": 1796017098,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-9807eb16785974bd",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris, France, and they want it in Celsius. Let me check the tools provided. There's a function called get_weather that takes city and unit parameters. The city parameter requires the city name, and the unit can be celsius or fahrenheit. The user specified Paris, France, but the function just needs the city name. However, they mentioned the country code FR. Wait, the function's description says \"city name only, for example Paris.\" So maybe the country code isn't needed here. The user might have included it for clarity, but the function doesn't require it. I should just use Paris as the city. The unit is specified as celsius, so I'll set that. Let me make sure the parameters are correct. The required fields are city and unit, both are provided. Alright, the tool call should be get_weather with city Paris and unit celsius.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 209,
+        "total_tokens": 430,
+        "completion_tokens": 221,
+        "completion_tokens_details": {
+          "reasoning_tokens": 191
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-8553752b9ac1cd85",
+      "object": "chat.completion",
+      "created": 1796017103,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-a201dc2c2ede0df5",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris, France, and they want it in Celsius. Let me check the tools provided. There's a function called get_weather that takes city and unit parameters. The city parameter requires the city name, and the unit can be celsius or fahrenheit. The user specified Paris, France, but the function just needs the city name. However, they mentioned the country code FR. Wait, the function's description says \"city name only, for example Paris.\" So maybe the country code isn't needed here. The user might have included it for clarity, but the function doesn't require it. I should just use Paris as the city. The unit is specified as celsius, so I'll set that. Let me make sure the parameters are correct. The required fields are city and unit, both are provided. Alright, the tool call should be get_weather with city Paris and unit celsius.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 209,
+        "total_tokens": 430,
+        "completion_tokens": 221,
+        "completion_tokens_details": {
+          "reasoning_tokens": 191
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

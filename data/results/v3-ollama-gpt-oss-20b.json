@@ -1,0 +1,301 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.1.0"
+  },
+  "model": "gpt-oss:20b",
+  "base_url": "http://localhost:11434/v1",
+  "runs": 3,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 14,
+    "server_problems": [
+      "choice-required",
+      "choice-named",
+      "choice-none",
+      "allowed-tools",
+      "allowed-required",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [
+      "parallel",
+      "parallel-streaming",
+      "allowed-tools"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 3.93,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.7,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.2,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "expected calls for Paris and Tokyo, got 1 call(s): ['paris']",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.07,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "expected calls for Paris and Tokyo, got 1 call(s): ['paris']",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.15,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.95,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 1.89,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice 'required' and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.28,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice naming get_weather and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 1.91,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice 'none' and called a tool",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 12.97,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.39,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 7.45,
+      "problems": []
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.92,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 12.37,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.28,
+      "problems": []
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 8.6,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "create_event arguments don't match the schema: $.attendees[0] should be object, got str 'Alice'",
+          "count": 3
+        },
+        {
+          "kind": "server",
+          "text": "called create_event although allowed_tools only allows get_weather",
+          "count": 3
+        },
+        {
+          "kind": "model",
+          "text": "create_event arguments don't match the schema: $.priority should be one of ['low', 'normal', 'high'], got 'Normal'",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 2.04,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored allowed_tools mode 'required' and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.48,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.94,
+      "problems": []
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.82,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.33,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 7.85,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored the custom tool and tool_choice naming it, and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 12.46,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

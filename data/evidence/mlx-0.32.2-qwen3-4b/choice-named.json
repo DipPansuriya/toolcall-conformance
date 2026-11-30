@@ -1,0 +1,365 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-e03762f6-676f-457a-a6b2-89430f5b0854",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796015392,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "reasoning": "\nOkay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools provided to see if I need to call any functions here. The available functions are create_event and get_weather. Since the user's message is just a greeting and there's no mention of creating an event or checking the weather, I don't need to use any of the tools. My response should be a friendly acknowledgment. Maybe say \"Hello! How can I assist you today?\" That's polite and opens the door for the user to ask for help with the tools if needed.\n"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 356,
+        "completion_tokens": 135,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 51
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-17731226-f6da-48fc-b195-34c50844ed64",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796015394,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "reasoning": "\nOkay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools provided to see if I need to call any functions here. The available functions are create_event and get_weather. Since the user's message is just a greeting and there's no mention of creating an event or checking the weather, I don't need to use any of the tools. My response should be a friendly acknowledgment. Maybe say \"Hello! How can I assist you today?\" That's polite and opens the door for the user to ask for help with the tools if needed.\n"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 356,
+        "completion_tokens": 135,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-c4ea1f9d-02cc-4243-bd15-fd64c91afd0b",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796015395,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "reasoning": "\nOkay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools provided to see if I need to call any functions here. The available functions are create_event and get_weather. Since the user's message is just a greeting and there's no mention of creating an event or checking the weather, I don't need to use any of the tools. My response should be a friendly acknowledgment. Maybe say \"Hello! How can I assist you today?\" That's polite and opens the door for the user to ask for help with the tools if needed.\n"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 356,
+        "completion_tokens": 135,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      }
+    }
+  }
+]

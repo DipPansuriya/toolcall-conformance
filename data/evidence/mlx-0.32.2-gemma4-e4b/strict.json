@@ -1,0 +1,242 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-4eb58b96-fa07-4eed-aea3-cc3e5b320419",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796021073,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the user's request:** The user is asking for the weather in \"Paris, France (country code FR)\" and specifies the unit as \"celsius\".\n\n2.  **Examine the available tools:** There is one tool available: `get_weather`.\n\n3.  **Analyze the `get_weather` function signature:**\n    *   `description`: \"Get the current weather for a city\"\n    *   `parameters`:\n        *   `city` (required, STRING): \"City name only, for example Paris\"\n        *   `unit` (required, STRING): `enum` of [\"celsius\", \"fahrenheit\"]\n\n4.  **Map the user input to the function parameters:**\n    *   **City:** The user specified \"Paris, France (country code FR)\". The `city` parameter description says \"City name only, for example Paris\". Therefore, \"Paris\" is the correct value for `city`.\n    *   **Unit:** The user specified \"Use celsius\". The `unit` parameter accepts \"celsius\".\n\n5.  **Construct the function call:**\n    `get_weather(city=\"Paris\", unit=\"celsius\")`\n\n6.  **Final Output Generation:** Generate the JSON object representing the tool call.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "type": "function",
+                "id": "e5579105-e3dd-4989-be0d-305bf2b6c1a4"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 299,
+        "total_tokens": 412,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-a1d8b57c-6dd1-43a2-8c4b-b9c7db0adba3",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796021077,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the user's request:** The user is asking for the weather in \"Paris, France (country code FR)\" and specifies the unit as \"celsius\".\n\n2.  **Examine the available tools:** There is one tool available: `get_weather`.\n\n3.  **Analyze the `get_weather` function signature:**\n    *   `description`: \"Get the current weather for a city\"\n    *   `parameters`:\n        *   `city` (required, STRING): \"City name only, for example Paris\"\n        *   `unit` (required, STRING): `enum` of [\"celsius\", \"fahrenheit\"]\n\n4.  **Map the user input to the function parameters:**\n    *   **City:** The user specified \"Paris, France (country code FR)\". The `city` parameter description says \"City name only, for example Paris\". Therefore, \"Paris\" is the correct value for `city`.\n    *   **Unit:** The user specified \"Use celsius\". The `unit` parameter accepts \"celsius\".\n\n5.  **Construct the function call:**\n    `get_weather(city=\"Paris\", unit=\"celsius\")`\n\n6.  **Final Output Generation:** Generate the JSON object representing the tool call.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "type": "function",
+                "id": "27bf1be2-6c8a-4698-80a6-b3806065b78f"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 299,
+        "total_tokens": 412,
+        "prompt_tokens_details": {
+          "cached_tokens": 112
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-9d2d88b5-de30-47ee-b799-3e7443e83437",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796021082,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the user's request:** The user is asking for the weather in \"Paris, France (country code FR)\" and specifies the unit as \"celsius\".\n\n2.  **Examine the available tools:** There is one tool available: `get_weather`.\n\n3.  **Analyze the `get_weather` function signature:**\n    *   `description`: \"Get the current weather for a city\"\n    *   `parameters`:\n        *   `city` (required, STRING): \"City name only, for example Paris\"\n        *   `unit` (required, STRING): `enum` of [\"celsius\", \"fahrenheit\"]\n\n4.  **Map the user input to the function parameters:**\n    *   **City:** The user specified \"Paris, France (country code FR)\". The `city` parameter description says \"City name only, for example Paris\". Therefore, \"Paris\" is the correct value for `city`.\n    *   **Unit:** The user specified \"Use celsius\". The `unit` parameter accepts \"celsius\".\n\n5.  **Construct the function call:**\n    `get_weather(city=\"Paris\", unit=\"celsius\")`\n\n6.  **Final Output Generation:** Generate the JSON object representing the tool call.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "type": "function",
+                "id": "a3f58dde-08f6-4003-89b7-3ad56de5b226"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 299,
+        "total_tokens": 412,
+        "prompt_tokens_details": {
+          "cached_tokens": 112
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,275 @@
+[
+  {
+    "request": {
+      "model": "gemma4-e4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris, France (country code FR)\" and specifies the unit \"celsius\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze the `get_weather` tool definition:**\n    *   `description`: \"Get the current weather for a city\"\n    *   `parameters`:\n        *   `city`: \"City name only, for example Paris\" (Type: STRING)\n        *   `unit`: \"celsius\" or \"fahrenheit\" (Type: STRING, Enum)\n    *   `required`: Both `city` and `unit` are required.\n\n4. **Map user input to tool parameters:**\n    *   `city`: The user provided \"Paris, France (country code FR)\". The tool description for `city` says \"City name only, for example Paris\". Therefore, the value for `city` should be \"Paris\".\n    *   `unit`: The user explicitly requested \"celsius\". This matches one of the allowed enum values.\n\n5. **Construct the tool call:**\n    *   `tool_name`: `get_weather`\n    *   `arguments`: `{\"city\": \"Paris\", \"unit\": \"celsius\"}`\n\n6. **Final Output Generation:** Generate the JSON representation of the tool call.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "OkYcr3B5pORlctrDMFTN3XOaZrYBGCHB"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796020624,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 325,
+        "prompt_tokens": 113,
+        "total_tokens": 438,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-w7bM02ZiHMPqIYLk9rQqUeVryk7rr9OA",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 113,
+        "prompt_ms": 144.204,
+        "prompt_per_token_ms": 1.2761415929203541,
+        "prompt_per_second": 783.6121050733682,
+        "predicted_n": 325,
+        "predicted_ms": 5509.093,
+        "predicted_per_token_ms": 17.003373456790122,
+        "predicted_per_second": 58.81185886678624
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gemma4-e4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris, France (country code FR)\" and specifies the unit \"celsius\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze the `get_weather` tool definition:**\n    *   `description`: \"Get the current weather for a city\"\n    *   `parameters`:\n        *   `city`: \"City name only, for example Paris\" (Type: STRING)\n        *   `unit`: \"celsius\" or \"fahrenheit\" (Type: STRING, Enum)\n    *   `required`: Both `city` and `unit` are required.\n\n4. **Map user input to tool parameters:**\n    *   `city`: The user provided \"Paris, France (country code FR)\". The tool description for `city` says \"City name only, for example Paris\". Therefore, the value for `city` should be \"Paris\".\n    *   `unit`: The user explicitly requested \"celsius\". This matches one of the allowed enum values.\n\n5. **Construct the tool call:**\n    *   `tool_name`: `get_weather`\n    *   `arguments`: `{\"city\": \"Paris\", \"unit\": \"celsius\"}`\n\n6. **Final Output Generation:** Generate the JSON representation of the tool call.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "zloOHzyvkp06bpAAaiFqZECq0GtNuvGB"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796020629,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 325,
+        "prompt_tokens": 113,
+        "total_tokens": 438,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "id": "chatcmpl-6ib7dvMy2YRftnFambThAUXK8L2vqxTx",
+      "timings": {
+        "cache_n": 108,
+        "prompt_n": 5,
+        "prompt_ms": 32.222,
+        "prompt_per_token_ms": 6.4444,
+        "prompt_per_second": 155.17348395506176,
+        "predicted_n": 325,
+        "predicted_ms": 5488.018,
+        "predicted_per_token_ms": 16.938327160493827,
+        "predicted_per_second": 59.03770723784069
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gemma4-e4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris, France (country code FR)? Use celsius."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris, France (country code FR)\" and specifies the unit \"celsius\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze the `get_weather` tool definition:**\n    *   `description`: \"Get the current weather for a city\"\n    *   `parameters`:\n        *   `city`: \"City name only, for example Paris\" (Type: STRING)\n        *   `unit`: \"celsius\" or \"fahrenheit\" (Type: STRING, Enum)\n    *   `required`: Both `city` and `unit` are required.\n\n4. **Map user input to tool parameters:**\n    *   `city`: The user provided \"Paris, France (country code FR)\". The tool description for `city` says \"City name only, for example Paris\". Therefore, the value for `city` should be \"Paris\".\n    *   `unit`: The user explicitly requested \"celsius\". This matches one of the allowed enum values.\n\n5. **Construct the tool call:**\n    *   `tool_name`: `get_weather`\n    *   `arguments`: `{\"city\": \"Paris\", \"unit\": \"celsius\"}`\n\n6. **Final Output Generation:** Generate the JSON representation of the tool call.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "KTEJ2H6UP3G9J1soWffICJcXRKcVtdcx"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796020635,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 325,
+        "prompt_tokens": 113,
+        "total_tokens": 438,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "id": "chatcmpl-5mAKlTPH8Edo52pB85o3HT3ln0FI6koV",
+      "timings": {
+        "cache_n": 108,
+        "prompt_n": 5,
+        "prompt_ms": 34.968,
+        "prompt_per_token_ms": 6.993600000000001,
+        "prompt_per_second": 142.9878746282315,
+        "predicted_n": 325,
+        "predicted_ms": 5492.96,
+        "predicted_per_token_ms": 16.95358024691358,
+        "predicted_per_second": 58.984591185808746
+      }
+    }
+  }
+]

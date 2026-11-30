@@ -1,0 +1,365 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-7e8a8a63-c0ba-4601-a119-f2fb4a4ca849",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796020921,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 9
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b325313e-0ce4-4517-8c1b-aebef67c09e6",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796020925,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-3513d10a-36a3-43fd-9c98-ae73fc5dcca1",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796020928,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  }
+]

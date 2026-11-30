@@ -1,0 +1,233 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.1.0"
+  },
+  "model": "gpt-4.1-mini",
+  "base_url": "https://api.openai.com/v1",
+  "runs": 3,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 22,
+    "server_problems": [
+      "custom-tool"
+    ],
+    "model_problems": []
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.22,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.16,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.88,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 3.24,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.25,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.53,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.53,
+      "problems": []
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.66,
+      "problems": []
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.95,
+      "problems": []
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 4.02,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.32,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.8,
+      "problems": []
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.98,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 3.65,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.75,
+      "problems": []
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.08,
+      "problems": []
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.1,
+      "problems": []
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.18,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.77,
+      "problems": []
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.76,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.3,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.53,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\n  \"error\": {\n    \"message\": \"Invalid value: 'custom'.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools\",\n    \"code\": \"unsupported_parameter\"\n  }\n}",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 1.98,
+      "problems": []
+    }
+  ]
+}

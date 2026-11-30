@@ -1,0 +1,282 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.1.0"
+  },
+  "model": "mlx-community/gemma-4-e4b-it-4bit",
+  "base_url": "http://localhost:8090/v1",
+  "runs": 3,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 15,
+    "server_problems": [
+      "choice-required",
+      "choice-named",
+      "choice-none",
+      "structured-output",
+      "parallel-off",
+      "allowed-required",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": []
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 11.62,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 10.4,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 14.56,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 14.44,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.87,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 6.32,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 8.16,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice 'required' and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 10.31,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice naming get_weather and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 10.41,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored tool_choice 'none' and called a tool",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 25.64,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 9.1,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 6.22,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "response_format json_schema was not enforced; content is not JSON: 'Maria'",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 10.42,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 13.05,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 14.5,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored parallel_tool_calls false and returned 2 tool calls",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 28.84,
+      "problems": []
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 10.17,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored allowed_tools mode 'required' and answered in text",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 12.67,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 14.32,
+      "problems": []
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 2.59,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 3,
+      "passed": 3,
+      "seconds": 0.86,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 0.01,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 404: {\"error\": \"'dict object' has no attribute 'function'\"}",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 3,
+      "passed": 0,
+      "seconds": 13.05,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

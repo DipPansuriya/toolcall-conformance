@@ -1,0 +1,320 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-f7cdbc0d-3339-4e1d-95e6-a86970c5f752",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796020942,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendees: Alice (alice@example.com) and Bob (bob@example.com)\n    *   Priority: High\n\n2. **Identify the Tool:** The available tool is `create_event`.\n\n3. **Map Parameters to Tool Schema:**\n    *   `title`: 'Design review' (Matches the request)\n    *   `start`: '2026-12-03 at 15:00'. Needs to be in ISO 8601 format. Assuming the current year is not relevant, I'll use the provided date and time. `2026-12-03T15:00:00` (or similar ISO format).\n    *   `duration_minutes`: 45 (Matches the request)\n    *   `attendees`:\n        *   Alice: `name: \"Alice\"`, `email: \"alice@example.com\"`\n        *   Bob: `name: \"Bob\"`, `email: \"bob@example.com\"`\n        *   (Matches the request)\n    *   `priority`: 'high' (Matches the request)\n\n4. **Construct the Function Call:** Assemble the parameters into the `create_event` function call structure.\n\n5. **Final Review:** Check constraints and required fields.\n    *   `title` (Required): Yes.\n    *   `start` (Required): Yes (ISO format).\n    *   `duration_minutes` (Required): Yes.\n    *   `attendees` (Required): Yes (Array of objects with name/email).\n    *   `priority` (Required): Yes.\n\n6. **Generate Output:** Produce the JSON function call.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\": [{\"email\": \"alice@example.com\", \"name\": \"Alice\"}, {\"email\": \"bob@example.com\", \"name\": \"Bob\"}], \"duration_minutes\": 45, \"priority\": \"high\", \"start\": \"2026-12-03T15:00:00\", \"title\": \"Design review\"}"
+                },
+                "type": "function",
+                "id": "1db11ccb-bd46-4c14-8da0-0760ccf11d5d"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 532,
+        "total_tokens": 783,
+        "prompt_tokens_details": {
+          "cached_tokens": 185
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-a8c1b829-f717-4f6d-8780-438889585b78",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796020951,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendees: Alice (alice@example.com) and Bob (bob@example.com)\n    *   Priority: High\n\n2. **Identify the Tool:** The available tool is `create_event`.\n\n3. **Map Parameters to Tool Schema:**\n    *   `title`: 'Design review' (Matches the request)\n    *   `start`: '2026-12-03 at 15:00'. Needs to be in ISO 8601 format. Assuming the current year is not relevant, I'll use the provided date and time. `2026-12-03T15:00:00` (or similar ISO format).\n    *   `duration_minutes`: 45 (Matches the request)\n    *   `attendees`:\n        *   Alice: `name: \"Alice\"`, `email: \"alice@example.com\"`\n        *   Bob: `name: \"Bob\"`, `email: \"bob@example.com\"`\n        *   (Matches the request)\n    *   `priority`: 'high' (Matches the request)\n\n4. **Construct the Function Call:** Assemble the parameters into the `create_event` function call structure.\n\n5. **Final Review:** Check constraints and required fields.\n    *   `title` (Required): Yes.\n    *   `start` (Required): Yes (ISO format).\n    *   `duration_minutes` (Required): Yes.\n    *   `attendees` (Required): Yes (Array of objects with name/email).\n    *   `priority` (Required): Yes.\n\n6. **Generate Output:** Produce the JSON function call.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\": [{\"email\": \"alice@example.com\", \"name\": \"Alice\"}, {\"email\": \"bob@example.com\", \"name\": \"Bob\"}], \"duration_minutes\": 45, \"priority\": \"high\", \"start\": \"2026-12-03T15:00:00\", \"title\": \"Design review\"}"
+                },
+                "type": "function",
+                "id": "0f16c7f4-453a-4878-aedc-098b5d5b27ca"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 532,
+        "total_tokens": 783,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-e51e55a2-8b12-48dc-9953-cad0bed803ee",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796020959,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendees: Alice (alice@example.com) and Bob (bob@example.com)\n    *   Priority: High\n\n2. **Identify the Tool:** The available tool is `create_event`.\n\n3. **Map Parameters to Tool Schema:**\n    *   `title`: 'Design review' (Matches the request)\n    *   `start`: '2026-12-03 at 15:00'. Needs to be in ISO 8601 format. Assuming the current year is not relevant, I'll use the provided date and time. `2026-12-03T15:00:00` (or similar ISO format).\n    *   `duration_minutes`: 45 (Matches the request)\n    *   `attendees`:\n        *   Alice: `name: \"Alice\"`, `email: \"alice@example.com\"`\n        *   Bob: `name: \"Bob\"`, `email: \"bob@example.com\"`\n        *   (Matches the request)\n    *   `priority`: 'high' (Matches the request)\n\n4. **Construct the Function Call:** Assemble the parameters into the `create_event` function call structure.\n\n5. **Final Review:** Check constraints and required fields.\n    *   `title` (Required): Yes.\n    *   `start` (Required): Yes (ISO format).\n    *   `duration_minutes` (Required): Yes.\n    *   `attendees` (Required): Yes (Array of objects with name/email).\n    *   `priority` (Required): Yes.\n\n6. **Generate Output:** Produce the JSON function call.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\": [{\"email\": \"alice@example.com\", \"name\": \"Alice\"}, {\"email\": \"bob@example.com\", \"name\": \"Bob\"}], \"duration_minutes\": 45, \"priority\": \"high\", \"start\": \"2026-12-03T15:00:00\", \"title\": \"Design review\"}"
+                },
+                "type": "function",
+                "id": "9f92b778-0ea6-47dc-8fad-03084770013b"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 532,
+        "total_tokens": 783,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      }
+    }
+  }
+]
