@@ -1,0 +1,1302 @@
+[
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b2fe8ae8815d54e8",
+      "object": "chat.completion",
+      "created": 1796072238,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-90177cbc36554e84",
+      "object": "chat.completion",
+      "created": 1796072241,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-9ec78137e8f74dc4",
+      "object": "chat.completion",
+      "created": 1796072245,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-847d8494a3cf3b48",
+      "object": "chat.completion",
+      "created": 1796072248,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-bd336064f91c056f",
+      "object": "chat.completion",
+      "created": 1796072251,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-9ceb9a574b431d45",
+      "object": "chat.completion",
+      "created": 1796072254,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-8744430b7f49882c",
+      "object": "chat.completion",
+      "created": 1796072258,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-875e3091f2e2e289",
+      "object": "chat.completion",
+      "created": 1796072261,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b43a9260faa0e34b",
+      "object": "chat.completion",
+      "created": 1796072264,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-8b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-aa418a38f312dc57",
+      "object": "chat.completion",
+      "created": 1796072268,
+      "model": "qwen3-8b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\nHello! How can I assist you today?",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "\nOkay, the user said \"Hi there!\" so they're probably just greeting me. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. The message doesn't mention anything about creating an event or checking the weather. They might just be starting a conversation. Since there's no specific request, I should respond politely and ask how I can assist them. No function calls are needed here.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-53421b67",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 462,
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

@@ -1,0 +1,1262 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089452,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-cU1L7dbH3QXvAncOmAH2f3qaEeZfogkI",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 34.343,
+        "prompt_per_token_ms": 6.868600000000001,
+        "prompt_per_second": 145.59007658038027,
+        "predicted_n": 528,
+        "predicted_ms": 8973.355,
+        "predicted_per_token_ms": 17.02723908918406,
+        "predicted_per_second": 58.72942728778701
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089470,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-v7CKDbs910g6i7xt31BM7JIWDLyi5sPU",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 33.799,
+        "prompt_per_token_ms": 6.7598,
+        "prompt_per_second": 147.93337080978728,
+        "predicted_n": 528,
+        "predicted_ms": 9006.995,
+        "predicted_per_token_ms": 17.091072106261862,
+        "predicted_per_second": 58.5100802209838
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089488,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-TRVeWhQOQfRMejTAkz5S2dOKIffYrupV",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 33.889,
+        "prompt_per_token_ms": 6.777800000000001,
+        "prompt_per_second": 147.54049986721353,
+        "predicted_n": 528,
+        "predicted_ms": 9003.741,
+        "predicted_per_token_ms": 17.08489753320683,
+        "predicted_per_second": 58.53122607591666
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089506,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-OJGHG2xdVh5dzlHUmqBFM6yAf3x584qQ",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 32.462,
+        "prompt_per_token_ms": 6.492400000000001,
+        "prompt_per_second": 154.0262460723307,
+        "predicted_n": 528,
+        "predicted_ms": 9002.475,
+        "predicted_per_token_ms": 17.082495256166983,
+        "predicted_per_second": 58.539457204824224
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089524,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-aw8ix2erKNbLawTmkmAvBdoxMVILNIo8",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 33.859,
+        "prompt_per_token_ms": 6.771800000000001,
+        "prompt_per_second": 147.67122478513835,
+        "predicted_n": 528,
+        "predicted_ms": 9022.403,
+        "predicted_per_token_ms": 17.120309297912716,
+        "predicted_per_second": 58.410159688056495
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089542,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-ZDH0kUX58NN5A1oSiMvq8YzOeyzgfBvc",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 32.623,
+        "prompt_per_token_ms": 6.5245999999999995,
+        "prompt_per_second": 153.26610060386844,
+        "predicted_n": 528,
+        "predicted_ms": 9001.44,
+        "predicted_per_token_ms": 17.080531309297914,
+        "predicted_per_second": 58.546188165449074
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089561,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-9DCjn0Wr5L4I9hm9ynnHkZkj8rqRjnBm",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 33.726,
+        "prompt_per_token_ms": 6.7452,
+        "prompt_per_second": 148.25357291110717,
+        "predicted_n": 528,
+        "predicted_ms": 9090.346,
+        "predicted_per_token_ms": 17.24923339658444,
+        "predicted_per_second": 57.97359088421938
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089579,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-o4NbKU2mAUEJu6rgyPkVAp22ORIbJLCM",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 32.582,
+        "prompt_per_token_ms": 6.5164,
+        "prompt_per_second": 153.45896507273955,
+        "predicted_n": 528,
+        "predicted_ms": 9095.048,
+        "predicted_per_token_ms": 17.25815559772296,
+        "predicted_per_second": 57.943619428946384
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089597,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-kJ23GnrHa7mzDo6AyBBzf0AoTWV7C1dQ",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 34.958,
+        "prompt_per_token_ms": 6.9916,
+        "prompt_per_second": 143.02877739001087,
+        "predicted_n": 528,
+        "predicted_ms": 9144.7,
+        "predicted_per_token_ms": 17.35237191650854,
+        "predicted_per_second": 57.62900915284262
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I need a bit more information to create the event. Could you please provide Alice's email address and the desired priority (low, normal, or high) for the 'Design review'?",
+            "reasoning_content": "1. **Analyze the Request:** The user wants to create a calendar event with specific details:\n    *   Title: 'Design review'\n    *   Start Date/Time: 2026-12-03 at 15:00\n    *   Duration: 45 minutes\n    *   Attendee: Alice\n\n2. **Examine Available Tools:** The provided tools are `create_event` and `get_weather`. The `create_event` tool is relevant.\n\n3. **Analyze `create_event` Parameters:**\n    *   `title` (required): String\n    *   `start` (required): ISO 8601 string (e.g., `2026-01-31T09:30`)\n    *   `duration_minutes` (required): Integer\n    *   `attendees` (required): Array of objects (each object needs `name` and `email`)\n    *   `priority` (required): Enum ('low', 'normal', 'high')\n\n4. **Map User Input to Parameters:**\n    *   `title`: 'Design review' (Matches)\n    *   `start`: '2026-12-03 at 15:00' -> Needs conversion to ISO 8601 format: `2026-12-03T15:00:00` (Assuming local time, but the format is correct).\n    *   `duration_minutes`: 45 (Matches)\n    *   `attendees`: 'Alice' -> The tool requires `name` and `email`. The user only provided the name.\n    *   `priority`: Not specified by the user.\n\n5. **Identify Missing Information:**\n    *   The email address for \"Alice\" is missing.\n    *   The priority level for the event is missing.\n\n6. **Determine the Next Step:** Since required parameters (`attendees` email and `priority`) are missing, the model cannot call the `create_event` tool yet. It must ask the user for the missing information.\n\n7. **Formulate the Response:** Ask for the email address of Alice and the desired priority for the event."
+          }
+        }
+      ],
+      "created": 1796089616,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 528,
+        "prompt_tokens": 286,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 281
+        }
+      },
+      "id": "chatcmpl-Lknx6jj64wbCtNAPudpw8Z9iHIJiUtxq",
+      "timings": {
+        "cache_n": 281,
+        "prompt_n": 5,
+        "prompt_ms": 34.411,
+        "prompt_per_token_ms": 6.8822,
+        "prompt_per_second": 145.30237424079507,
+        "predicted_n": 528,
+        "predicted_ms": 9301.709,
+        "predicted_per_token_ms": 17.65030170777989,
+        "predicted_per_second": 56.65625531824313
+      }
+    }
+  }
+]

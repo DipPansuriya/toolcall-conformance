@@ -1,0 +1,1262 @@
+[
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-237",
+      "object": "chat.completion",
+      "created": 1796092585,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_z723feye",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-588",
+      "object": "chat.completion",
+      "created": 1796092590,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_a5rq7jj6",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-21",
+      "object": "chat.completion",
+      "created": 1796092594,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_xcgnn9ik",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-900",
+      "object": "chat.completion",
+      "created": 1796092599,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_v0966c6r",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-162",
+      "object": "chat.completion",
+      "created": 1796092603,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_xto4b2p7",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-607",
+      "object": "chat.completion",
+      "created": 1796092608,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_bc0vvs5s",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-226",
+      "object": "chat.completion",
+      "created": 1796092612,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_26ru0gu7",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-989",
+      "object": "chat.completion",
+      "created": 1796092617,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_hc8kdged",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-696",
+      "object": "chat.completion",
+      "created": 1796092621,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_n81segzv",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-686",
+      "object": "chat.completion",
+      "created": 1796092626,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event. Use function create_event. Provide attendees: Alice. Duration 45 minutes. Priority? Not specified; maybe default? The function signature requires priority: string. We can set priority to \"normal\" or \"medium\". Title: \"Design review\". Start: \"2026-12-03T15:00\". Let's call function.",
+            "tool_calls": [
+              {
+                "id": "call_ihm7mu4j",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[\"Alice\"],\"duration_minutes\":45,\"priority\":\"normal\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "completion_tokens": 128,
+        "total_tokens": 354
+      }
+    }
+  }
+]

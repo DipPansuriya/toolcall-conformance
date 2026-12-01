@@ -1,0 +1,1282 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-7d38103f-ab57-4760-b881-27f1e43ebd4a",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093670,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b4d66824-03de-41ee-8e4d-5f7f55ae26d3",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093674,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-ca6602db-10f1-47bd-9304-365b1ef30eb7",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093677,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-4c895be0-373e-48c4-98c6-9ab7ce0848bf",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093680,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-ead263d1-deaf-4cdf-ba53-5447e00bf007",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093682,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-550eaca9-e698-4ef3-ab88-4efdf3e215cf",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093685,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-49f0e918-3400-41e8-9892-f4c0aa49a340",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093688,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-496bd974-81a2-42fb-9475-8863c79c3ce7",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093691,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-c1610b51-2597-4330-95b3-0c6c115c37ae",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093694,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-f8f4b7a9-016e-4a6a-bbfc-a14a68285dd3",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "created": 1796093697,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "<|channel|>analysis<|message|>We need to create a calendar event. Use function create_event. Provide title, start, duration_minutes, attendees, priority. Attendees: Alice. Priority default? Not specified, maybe normal. We'll set priority normal.<|end|><|start|>assistant<|channel|>commentary to=functions.create_event <|constrain|>json<|message|>{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[\"Alice\"],\"priority\":\"normal\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 97,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,1502 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "ygWYFGL57Ikwls7zASxevrgGXyFeEwx6"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081689,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 348
+        }
+      },
+      "id": "chatcmpl-4FvxaUaN7VGG00vHYnp0T9iblPopVL8c",
+      "timings": {
+        "cache_n": 348,
+        "prompt_n": 8,
+        "prompt_ms": 48.473,
+        "prompt_per_token_ms": 6.059125,
+        "prompt_per_second": 165.04033173106677,
+        "predicted_n": 131,
+        "predicted_ms": 4576.698,
+        "predicted_per_token_ms": 35.205369230769236,
+        "predicted_per_second": 28.404758190293524
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "xxGCG9OhslXYDKxWqCOJw8RVsoPmHwPt"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081698,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-nSpRfB0381Nfs3qrfxRWnyyLLwVQMhKh",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 34.726,
+        "prompt_per_token_ms": 34.726,
+        "prompt_per_second": 28.796866900881184,
+        "predicted_n": 131,
+        "predicted_ms": 4497.692,
+        "predicted_per_token_ms": 34.59763076923077,
+        "predicted_per_second": 28.903713282279
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "fjxVbzJy0UecUZVjHrZzq5ha1hxiIDha"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081706,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-qBO37ve112dsF7HINAAscwfGq1Frq59u",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 34.59,
+        "prompt_per_token_ms": 34.59,
+        "prompt_per_second": 28.910089621277823,
+        "predicted_n": 131,
+        "predicted_ms": 4498.868,
+        "predicted_per_token_ms": 34.606676923076925,
+        "predicted_per_second": 28.896157877937295
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "nsQYSG3N803v1DMXshSBhTJximPCsQzQ"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081714,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-mHsZZ7oj7ePdc1Q4VNEXCSfa5gZPw2E7",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 34.833,
+        "prompt_per_token_ms": 34.833,
+        "prompt_per_second": 28.708408692906154,
+        "predicted_n": 131,
+        "predicted_ms": 4494.818,
+        "predicted_per_token_ms": 34.575523076923076,
+        "predicted_per_second": 28.922194402531982
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "8rwVf3JzhNyet9vVpjTa4FKawK5m0uQz"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081722,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-MYct08sLLtDVbgRffigoVzNWWp6VAo2j",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 34.867,
+        "prompt_per_token_ms": 34.867,
+        "prompt_per_second": 28.680414145180258,
+        "predicted_n": 131,
+        "predicted_ms": 4499.408,
+        "predicted_per_token_ms": 34.61083076923077,
+        "predicted_per_second": 28.892689882757907
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "umHgFCPELa0UptAXEUim5Z0PjGspCXAG"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081731,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-Ew50kPFPMj3shPPcKFPLbDoFMpJH7YhV",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 35.03,
+        "prompt_per_token_ms": 35.03,
+        "prompt_per_second": 28.546959748786755,
+        "predicted_n": 131,
+        "predicted_ms": 4498.817,
+        "predicted_per_token_ms": 34.60628461538462,
+        "predicted_per_second": 28.896485453842644
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "AZw2yvCOKPPrPNO6b4I3oqC2vXAswnpw"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081739,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-PzNXnwKedVq7TOmCE1bMTZ5dNBNVaqHO",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 34.922,
+        "prompt_per_token_ms": 34.922,
+        "prompt_per_second": 28.635244258633527,
+        "predicted_n": 131,
+        "predicted_ms": 4498.16,
+        "predicted_per_token_ms": 34.60123076923077,
+        "predicted_per_second": 28.900706066480517
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "0FKjxKtJD80YgHaE2XXBdwTm0qNNdnID"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081747,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-rWrk1PaHFH0gmluJrW6ldAWLXqoAyYfG",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 35.054,
+        "prompt_per_token_ms": 35.054,
+        "prompt_per_second": 28.527414845666684,
+        "predicted_n": 131,
+        "predicted_ms": 4510.83,
+        "predicted_per_token_ms": 34.698692307692305,
+        "predicted_per_second": 28.819529886960936
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "gPIdkO8eWpsr2ZbjuUunXAYXZkQdVWuk"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081756,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-cX0VoqMdKGKh7laLsBOPBB51PocopcJ9",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 34.777,
+        "prompt_per_token_ms": 34.777,
+        "prompt_per_second": 28.754636685165483,
+        "predicted_n": 131,
+        "predicted_ms": 4494.376,
+        "predicted_per_token_ms": 34.57212307692308,
+        "predicted_per_second": 28.925038759551935
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "allowed_tools",
+        "allowed_tools": {
+          "mode": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather"
+              }
+            }
+          ]
+        }
+      },
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today? 😊</think>\n",
+            "reasoning_content": "Okay, the user said \"Hi there!\" which is a greeting. I need to respond appropriately. Let me check the tools available to see if I need to call any functions here. The tools are create_event and get_weather. Since the user hasn't asked for anything specific like creating an event or checking the weather, there's no need to use any of the functions. I should just reply with a friendly greeting back to them. No tool calls required here.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"New York\"}"
+                },
+                "id": "Rn1jmjiNiouSmpfd7zad7BHyW5laK5re"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796081764,
+      "model": "~/models/gguf/Qwen3-4B-f16.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 356,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 355
+        }
+      },
+      "id": "chatcmpl-R3TjV00N9PDpRgpAY0xwly0KzWOTjtMe",
+      "timings": {
+        "cache_n": 355,
+        "prompt_n": 1,
+        "prompt_ms": 35.02,
+        "prompt_per_token_ms": 35.02,
+        "prompt_per_second": 28.55511136493432,
+        "predicted_n": 131,
+        "predicted_ms": 4502.837,
+        "predicted_per_token_ms": 34.6372076923077,
+        "predicted_per_second": 28.870687524331878
+      }
+    }
+  }
+]

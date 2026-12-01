@@ -1,0 +1,269 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.3.0"
+  },
+  "model": "gpt-5-mini",
+  "base_url": "https://api.openai.com/v1",
+  "runs": 10,
+  "controls": true,
+  "request_adjustments": [
+    "sent max_completion_tokens instead of max_tokens",
+    "left out temperature"
+  ],
+  "summary": {
+    "checks": 23,
+    "passed": 23,
+    "server_problems": [],
+    "model_problems": [],
+    "inconclusive_passes": [
+      "allowed-tools",
+      "strict"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 18.12,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 15.02,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 27.03,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 25.11,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 29.03,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 13.48,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 46.11,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 54.18,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 111.23,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 26.22,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 15.0,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 62.01,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 7
+      }
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 17.18,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 103.96,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 33.76,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 100.07,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 49.1,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 19.0,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 46.62,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 17.81,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 36.18,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 51.48,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 3
+      }
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 12.81,
+      "problems": []
+    }
+  ]
+}

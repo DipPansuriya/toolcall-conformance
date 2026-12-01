@@ -1,0 +1,1262 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089618,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-yd5PELkTVMz9oS4rkvD1VMwPZtnOhdKR",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.457,
+        "prompt_per_token_ms": 6.6914,
+        "prompt_per_second": 149.44555698359088,
+        "predicted_n": 51,
+        "predicted_ms": 882.976,
+        "predicted_per_token_ms": 17.65952,
+        "predicted_per_second": 56.62668067988258
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089620,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-84WPtVSxnZKN7jvHHQvmEifIAeGXq5I3",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.529,
+        "prompt_per_token_ms": 6.705800000000001,
+        "prompt_per_second": 149.12463837275195,
+        "predicted_n": 51,
+        "predicted_ms": 870.793,
+        "predicted_per_token_ms": 17.41586,
+        "predicted_per_second": 57.41892734553448
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089622,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-uekcg6sPWOCenLa8UFD6vJWDwNyVyXFr",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.028,
+        "prompt_per_token_ms": 6.6056,
+        "prompt_per_second": 151.38670219207944,
+        "predicted_n": 51,
+        "predicted_ms": 863.139,
+        "predicted_per_token_ms": 17.26278,
+        "predicted_per_second": 57.928097328472006
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089624,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-M0Jr0xNqnAw9LWDCRY3P8KI2r9UcnkCb",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.624,
+        "prompt_per_token_ms": 6.7248,
+        "prompt_per_second": 148.70330716155127,
+        "predicted_n": 51,
+        "predicted_ms": 863.838,
+        "predicted_per_token_ms": 17.27676,
+        "predicted_per_second": 57.881223099701565
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089625,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-1YVaMl2WVYokaziIrOjBTcoOnTUbjvau",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.705,
+        "prompt_per_token_ms": 6.741,
+        "prompt_per_second": 148.3459427384661,
+        "predicted_n": 51,
+        "predicted_ms": 876.994,
+        "predicted_per_token_ms": 17.53988,
+        "predicted_per_second": 57.01293281367945
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089627,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-XbxC4VST1kDEajj8Qf5887KZjpQBCjuP",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 32.822,
+        "prompt_per_token_ms": 6.564400000000001,
+        "prompt_per_second": 152.33684723660957,
+        "predicted_n": 51,
+        "predicted_ms": 859.08,
+        "predicted_per_token_ms": 17.1816,
+        "predicted_per_second": 58.20179727149974
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089629,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-3uKDVW3PmQCm3kcDBZb3xnC3sVnSrI5M",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 34.516,
+        "prompt_per_token_ms": 6.9032,
+        "prompt_per_second": 144.8603546181481,
+        "predicted_n": 51,
+        "predicted_ms": 867.572,
+        "predicted_per_token_ms": 17.35144,
+        "predicted_per_second": 57.63210430949823
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089631,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-5ycQhdlqwD7CTMpM04XoU8XY2EAFpeNg",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.504,
+        "prompt_per_token_ms": 6.700799999999999,
+        "prompt_per_second": 149.23591212989496,
+        "predicted_n": 51,
+        "predicted_ms": 856.601,
+        "predicted_per_token_ms": 17.13202,
+        "predicted_per_second": 58.37023304899247
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089633,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-dDZZTlvvzC42xlwCXlfA411IJVBbVZyJ",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.418,
+        "prompt_per_token_ms": 6.6836,
+        "prompt_per_second": 149.61996528816806,
+        "predicted_n": 51,
+        "predicted_ms": 859.512,
+        "predicted_per_token_ms": 17.19024,
+        "predicted_per_second": 58.17254442055493
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning_content": "The user has said \"Hi there!\". This is a simple greeting. I should respond with a friendly greeting and ask how I can help. No tool use is necessary for this interaction."
+          }
+        }
+      ],
+      "created": 1796089635,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 253,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 248
+        }
+      },
+      "id": "chatcmpl-DFg59NXHhplnTvgcgyUDB2M1zP57KQJh",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 5,
+        "prompt_ms": 33.67,
+        "prompt_per_token_ms": 6.734,
+        "prompt_per_second": 148.5001485001485,
+        "predicted_n": 51,
+        "predicted_ms": 856.835,
+        "predicted_per_token_ms": 17.1367,
+        "predicted_per_second": 58.35429224996644
+      }
+    }
+  }
+]

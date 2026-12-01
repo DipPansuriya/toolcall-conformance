@@ -1,0 +1,922 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "8fLwuP3CON41HwSFs4L3aeTAUEt54Upg"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069280,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        }
+      },
+      "id": "chatcmpl-vW4uzToSa2O0ZREEYcAti8zsF7jJoOdS",
+      "timings": {
+        "cache_n": 93,
+        "prompt_n": 109,
+        "prompt_ms": 161.826,
+        "prompt_per_token_ms": 1.4846422018348624,
+        "prompt_per_second": 673.5629626883195,
+        "predicted_n": 393,
+        "predicted_ms": 5299.311,
+        "predicted_per_token_ms": 13.51865051020408,
+        "predicted_per_second": 73.9718804954078
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "X5BXkKHiwEmGsUhlm3wTt52YHV6Q3QMs"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069291,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-IeJD9gkpmXB4yfYin8RYvcna3fw5TVb5",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 15.237,
+        "prompt_per_token_ms": 15.237,
+        "prompt_per_second": 65.62971713591914,
+        "predicted_n": 393,
+        "predicted_ms": 5331.036,
+        "predicted_per_token_ms": 13.599581632653061,
+        "predicted_per_second": 73.53167376847577
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "LSVICioP38TGMiewSim8mh95Xf8jxRSC"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069301,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-V18XPp0UuPswZzmsuLdSowdpDht8ORP2",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 15.219,
+        "prompt_per_token_ms": 15.219,
+        "prompt_per_second": 65.70733950982326,
+        "predicted_n": 393,
+        "predicted_ms": 5335.049,
+        "predicted_per_token_ms": 13.609818877551021,
+        "predicted_per_second": 73.47636357229334
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "wlcfQ2Zu3xfMtYkAHU70gNRhS0YBYOH8"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069312,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-3PnSn19KQUgBMOqdjCF7vvm8xuh39xO5",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 15.075,
+        "prompt_per_token_ms": 15.075,
+        "prompt_per_second": 66.33499170812604,
+        "predicted_n": 393,
+        "predicted_ms": 5311.868,
+        "predicted_per_token_ms": 13.550683673469388,
+        "predicted_per_second": 73.7970145342467
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "9YG8T5Cd3JBcq6MmamkIcPjlnykYdwp7"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069323,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-aIoTSXz3BLQPn8TF6zifJKP7hWsbvpgy",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 15.452,
+        "prompt_per_token_ms": 15.452,
+        "prompt_per_second": 64.71654154801968,
+        "predicted_n": 393,
+        "predicted_ms": 5309.495,
+        "predicted_per_token_ms": 13.544630102040816,
+        "predicted_per_second": 73.82999701478201
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "WuM53OiY15cVXa67MWwWjWzRB9yA9x1e"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069334,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-xhVuPu9u7f4YZu2VYIkld9CRQ62OwkWQ",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 15.51,
+        "prompt_per_token_ms": 15.51,
+        "prompt_per_second": 64.47453255963894,
+        "predicted_n": 393,
+        "predicted_ms": 5333.77,
+        "predicted_per_token_ms": 13.60655612244898,
+        "predicted_per_second": 73.49398268016805
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "NSvBINtkrT2dCqnEmKbjRpnxbzpEDMwg"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069344,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-y2zUK5vLXWlJ8b1chr8EbSFDWzb5oXX1",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 14.96,
+        "prompt_per_token_ms": 14.96,
+        "prompt_per_second": 66.84491978609626,
+        "predicted_n": 393,
+        "predicted_ms": 5318.357,
+        "predicted_per_token_ms": 13.567237244897958,
+        "predicted_per_second": 73.70697378908561
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "HfbsTrsDjnuxWH32zpyhgmBwp8H4EgfU"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069355,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-SC9RyV9OSqkAxIX2DCvtfVqevC5yEgt0",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 15.205,
+        "prompt_per_token_ms": 15.205,
+        "prompt_per_second": 65.76783952647156,
+        "predicted_n": 393,
+        "predicted_ms": 5300.336,
+        "predicted_per_token_ms": 13.52126530612245,
+        "predicted_per_second": 73.95757551974063
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "Aaqy8qa3ptNg9UHUTAN0hXQyzFx4UNAc"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069366,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-OK8HupYcmvLNR8MXC8NwdfBpDICF6VaA",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 14.938,
+        "prompt_per_token_ms": 14.938,
+        "prompt_per_second": 66.94336591243807,
+        "predicted_n": 393,
+        "predicted_ms": 5312.816,
+        "predicted_per_token_ms": 13.553102040816325,
+        "predicted_per_second": 73.78384645732132
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the weather in Paris and wants the temperature in kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants kelvin. Wait, the function's parameters don't include kelvin. Hmm, maybe I need to convert kelvin to celsius. Because 273.15 is the conversion factor. So if the user wants kelvin, I should first get the temperature in celsius and then add 273.15. But the function only accepts celsius or fahrenheit. So maybe the function can't directly take kelvin. Therefore, I should call the function with celsius and then convert it to kelvin in the response. But the user's query specifies kelvin, so I need to make sure the answer is in kelvin. However, the function's parameters don't allow for kelvin. So the correct approach is to call get_weather with unit as celsius, get the temperature, then add 273.15 to convert to kelvin. But the function's parameters require unit to be either celsius or fahrenheit. So the user's request for kelvin isn't directly supported by the function. Therefore, I should proceed by calling the function with celsius and then convert the result to kelvin in the response. Alternatively, maybe the user made a mistake, but I should follow the function's constraints. So the tool call will be for celsius, and then the answer will be converted to kelvin. So the function call is get_weather with city Paris and unit celsius. Then, in the response, I'll convert the temperature to kelvin.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                },
+                "id": "bHeGyYVgO9b3xmqs6XqmbFgAJHekH2Ry"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796069376,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 202,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-x3D3MpNjBxsJGpvWgzQix3voTxz6pGdf",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 1,
+        "prompt_ms": 14.952,
+        "prompt_per_token_ms": 14.952,
+        "prompt_per_second": 66.88068485821294,
+        "predicted_n": 393,
+        "predicted_ms": 5325.928,
+        "predicted_per_token_ms": 13.586551020408162,
+        "predicted_per_second": 73.6021966500486
+      }
+    }
+  }
+]

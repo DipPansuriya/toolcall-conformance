@@ -1,0 +1,902 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me see. The available tool is get_weather, which takes a city name. Since they want both cities, I need to make two separate function calls. First, call get_weather for Paris, then another call for Tokyo. I'll structure each tool_call with the respective city name. Make sure the JSON is correctly formatted for each. Let me double-check the parameters: the function requires \"city\" as a string. Yep, that's covered. Alright, that should get both weather reports.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "N2ZYqu5XRKRRhg9zyVpO9u0S5HKl06e0"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "YHHI2luEPRUOI9chKCwy68DoaylN9nHS"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068901,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 161,
+        "prompt_tokens": 175,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 160
+        }
+      },
+      "id": "chatcmpl-JlgJ6Lhb66kNgmnqo64bCHKN0Ro0o9gw",
+      "timings": {
+        "cache_n": 160,
+        "prompt_n": 15,
+        "prompt_ms": 35.912,
+        "prompt_per_token_ms": 2.3941333333333334,
+        "prompt_per_second": 417.68768099799513,
+        "predicted_n": 161,
+        "predicted_ms": 2165.031,
+        "predicted_per_token_ms": 13.53144375,
+        "predicted_per_second": 73.90194412920647
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "DLRcPFVzcn2gjTYtiWo1DsJYig0Zym9v"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "0VVViCgBTM8nnaIzuW0hURDxP0FuhbdX"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068906,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-AA3lJubj8qWZmEdO6Him4UZKJahLqY2R",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 14.951,
+        "prompt_per_token_ms": 14.951,
+        "prompt_per_second": 66.8851581833991,
+        "predicted_n": 181,
+        "predicted_ms": 2477.036,
+        "predicted_per_token_ms": 13.76131111111111,
+        "predicted_per_second": 72.66749453782666
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "8mtjdiFbQE2gbJjybbjzSe2uLKXcepkm"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "KvD0O2Lzb0HBUB2KdcT3n3KNswL6HNmF"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068910,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-nD2nQ5QMaMGUUjI3rtFIhoC4YVKSt4Sk",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 14.871,
+        "prompt_per_token_ms": 14.871,
+        "prompt_per_second": 67.24497343823549,
+        "predicted_n": 181,
+        "predicted_ms": 2429.278,
+        "predicted_per_token_ms": 13.495988888888888,
+        "predicted_per_second": 74.09608945538551
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "MPhKgkHn0ylH2c1zDCzZndRyKgwSuK1Z"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "nc4cB3iP5q6Q5xKNAR3WqnOGgK1p2kIB"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068915,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-2oBLqIXgCSTzf4se8hBWOMZRFr1d8b9I",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 15.199,
+        "prompt_per_token_ms": 15.199,
+        "prompt_per_second": 65.79380222383051,
+        "predicted_n": 181,
+        "predicted_ms": 2453.208,
+        "predicted_per_token_ms": 13.628933333333334,
+        "predicted_per_second": 73.37331363667492
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "eyia6bSXPJmSMFQ1EbhhXQfEZccxEBbS"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "mfCyHlXT3sEHBJo11uM7FJOIb0DROUCu"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068920,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-x1BAu5xjT1B4bEkk8MLDHFO8ogdT0x1A",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 14.985,
+        "prompt_per_token_ms": 14.985,
+        "prompt_per_second": 66.73340006673341,
+        "predicted_n": 181,
+        "predicted_ms": 2428.052,
+        "predicted_per_token_ms": 13.489177777777778,
+        "predicted_per_second": 74.13350290685702
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "Q72wc8DLHlWpJa7D54YQGuTOOqUovL8f"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "WQIBL1iihp80yPdDLP18g2VzTnSdzAje"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068925,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-zEtYcyr4j2W91QZBE7IiShFy1YCoHpoE",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 14.512,
+        "prompt_per_token_ms": 14.512,
+        "prompt_per_second": 68.90848952590959,
+        "predicted_n": 181,
+        "predicted_ms": 2444.346,
+        "predicted_per_token_ms": 13.5797,
+        "predicted_per_second": 73.63932929298879
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "NugX9redXDyjUQVPchdcuESbxzJrh7zb"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "RsbexYwHrD4y6QFZAGpKwriaauntNPh4"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068930,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-gxyGgNOHIwihgc0Cuv6fTQGZcg849ZGq",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 15.084,
+        "prompt_per_token_ms": 15.084,
+        "prompt_per_second": 66.29541235746487,
+        "predicted_n": 181,
+        "predicted_ms": 2443.298,
+        "predicted_per_token_ms": 13.573877777777776,
+        "predicted_per_second": 73.6709152956373
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "rjTwxxunlvQnzgelpLLe6fEYZ3qDlUdv"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "EMzQ0GDWfONgfgoFUSlzgPzW7OhQ0w7S"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068935,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-KmtZIHL2Oka7y8dtfXJUXBTT6ja5Hab0",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 15.289,
+        "prompt_per_token_ms": 15.289,
+        "prompt_per_second": 65.40650140623978,
+        "predicted_n": 181,
+        "predicted_ms": 2448.3,
+        "predicted_per_token_ms": 13.601666666666668,
+        "predicted_per_second": 73.52040191153044
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "4dMDnojQeC3MknV87v9yb3bd2B1atvHS"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "MzQG2FOHjvXhKf0s6jka9o0AnCkRg7g4"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068940,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-R326dl5KN6YfTADmbvW0Sv3EKyYn4ezF",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 15.116,
+        "prompt_per_token_ms": 15.116,
+        "prompt_per_second": 66.15506747816883,
+        "predicted_n": 181,
+        "predicted_ms": 2431.162,
+        "predicted_per_token_ms": 13.506455555555554,
+        "predicted_per_second": 74.03866957446687
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "Okay, the user is asking for the current weather in both Paris and Tokyo. Let me check the tools available. There's a function called get_weather that takes a city name as a parameter. Since they want both cities, I need to call this function twice, once for each city. First, I'll handle Paris. The parameters require the city name, so I'll structure the tool call with \"city\": \"Paris\". Then I'll do the same for Tokyo. I should make sure each tool call is properly formatted in JSON within the tool_call tags. Let me double-check the syntax to avoid any errors. Alright, that should get the weather information for both cities.\n",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "sdf48UZNbxtHMohANwA1y1VbcxH054hJ"
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "id": "V9iVrTXVh6PsRVT9nhhofGCd9MSXbv9f"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796068945,
+      "model": "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 175,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 174
+        }
+      },
+      "id": "chatcmpl-tPrd8JtfTDuoX6kdymI4easuRjOfa1Dd",
+      "timings": {
+        "cache_n": 174,
+        "prompt_n": 1,
+        "prompt_ms": 15.34,
+        "prompt_per_token_ms": 15.34,
+        "prompt_per_second": 65.1890482398957,
+        "predicted_n": 181,
+        "predicted_ms": 2442.764,
+        "predicted_per_token_ms": 13.570911111111112,
+        "predicted_per_second": 73.6870201132815
+      }
+    }
+  }
+]

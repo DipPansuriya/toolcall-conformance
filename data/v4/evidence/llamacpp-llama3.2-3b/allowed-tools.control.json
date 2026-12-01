@@ -1,0 +1,1352 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "GdP8f4rdPXNuyPTYFhKULjJOs6yBXLcZ"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088268,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-bv5o8omZYwlkkQGpKkqzgXSVPdlw6Wnu",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 12.161,
+        "prompt_per_token_ms": 12.161,
+        "prompt_per_second": 82.23007976317737,
+        "predicted_n": 61,
+        "predicted_ms": 690.909,
+        "predicted_per_token_ms": 11.51515,
+        "predicted_per_second": 86.8421166897522
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "x6zU3nGyvFsS5e4A1AV1H6nPHcRUgoz9"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088268,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-0B6Ia2kqIXxeVb3g0vFuu5PFir55UKj0",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.187,
+        "prompt_per_token_ms": 11.187,
+        "prompt_per_second": 89.38946992044337,
+        "predicted_n": 61,
+        "predicted_ms": 686.722,
+        "predicted_per_token_ms": 11.445366666666667,
+        "predicted_per_second": 87.37160015260906
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "xRQeFRucd8PlGduF22oWYxD5FrjOdR5B"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088269,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-05ECbzcvKCn2WDIzeMTLCHCOl7Vu0amT",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 12.834,
+        "prompt_per_token_ms": 12.834,
+        "prompt_per_second": 77.91803023219573,
+        "predicted_n": 61,
+        "predicted_ms": 682.904,
+        "predicted_per_token_ms": 11.381733333333333,
+        "predicted_per_second": 87.86007989409931
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "PvbubJlWFDBmpSmLLgUCgxoAap4NqWCr"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088270,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-2CTN1upeaK1AjZTG39BsUz1LhqMpni81",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 12.142,
+        "prompt_per_token_ms": 12.142,
+        "prompt_per_second": 82.3587547356284,
+        "predicted_n": 61,
+        "predicted_ms": 681.077,
+        "predicted_per_token_ms": 11.351283333333333,
+        "predicted_per_second": 88.09576597066116
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "VgkmsHtKNNQurUmncwzF2KNXegDMPvCF"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088271,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-KyZOgrtiskCj4tJxElbwRrEYQLKuuolo",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.766,
+        "prompt_per_token_ms": 11.766,
+        "prompt_per_second": 84.99065102838688,
+        "predicted_n": 61,
+        "predicted_ms": 673.258,
+        "predicted_per_token_ms": 11.220966666666667,
+        "predicted_per_second": 89.1188816174483
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "j3sZZOmthBtKJY9ziFFU7kpK4N7tdXGd"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088272,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-v7neNLbfVRc1AsfXcdvE4WxIUkesDgc5",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.213,
+        "prompt_per_token_ms": 11.213,
+        "prompt_per_second": 89.18219923303309,
+        "predicted_n": 61,
+        "predicted_ms": 666.577,
+        "predicted_per_token_ms": 11.109616666666666,
+        "predicted_per_second": 90.01210662834151
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "IzNEX4JjZGrr1EFMx8Kb0oAKA0pnH1Tz"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088273,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-baSA7fOpXKYO2Fa40xPzqoZjABB9uDk4",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.51,
+        "prompt_per_token_ms": 11.51,
+        "prompt_per_second": 86.88097306689835,
+        "predicted_n": 61,
+        "predicted_ms": 672.126,
+        "predicted_per_token_ms": 11.2021,
+        "predicted_per_second": 89.26897635264817
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "sRvCEXIVucJZaaNSjnaidpEH2r6o8KiI"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088274,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-t20DHz3WE1qHL2fR3FjbxiFjMucGkmUD",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.713,
+        "prompt_per_token_ms": 11.713,
+        "prompt_per_second": 85.3752241099633,
+        "predicted_n": 61,
+        "predicted_ms": 664.421,
+        "predicted_per_token_ms": 11.073683333333333,
+        "predicted_per_second": 90.30418966287941
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "28X0jH3t0qkw7cLgPpgI9084h7wOdfgT"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088275,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-DJwQ7Ry89n9YwJHzb2c9C9ibpcRcQdvZ",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.595,
+        "prompt_per_token_ms": 11.595,
+        "prompt_per_second": 86.24407072013798,
+        "predicted_n": 61,
+        "predicted_ms": 669.871,
+        "predicted_per_token_ms": 11.164516666666666,
+        "predicted_per_second": 89.5694842738378
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"\"}], \"priority\": \"normal\"}"
+                },
+                "id": "9oKxPNlsdI3jOyEld1P3BOyOLZIlrLhI"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088276,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 481,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 480
+        }
+      },
+      "id": "chatcmpl-a8M4LUilK6NZr3vjBTHFoTZOpt4Ve3Qy",
+      "timings": {
+        "cache_n": 480,
+        "prompt_n": 1,
+        "prompt_ms": 11.379,
+        "prompt_per_token_ms": 11.379,
+        "prompt_per_second": 87.88118463836894,
+        "predicted_n": 61,
+        "predicted_ms": 671.107,
+        "predicted_per_token_ms": 11.185116666666666,
+        "predicted_per_second": 89.4045211866364
+      }
+    }
+  }
+]

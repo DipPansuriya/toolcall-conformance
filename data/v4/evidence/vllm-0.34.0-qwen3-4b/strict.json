@@ -1,0 +1,962 @@
+[
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-87f6d3bfd5bea450",
+      "object": "chat.completion",
+      "created": 1796068032,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-bc033f375daa5687",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user is asking for Kelvin. What should I do?\n\nWait, the function's description says the unit is either celsius or fahrenheit. So the function can't return Kelvin. But the user wants the temperature in Kelvin. Maybe I need to call the function with celsius and then convert it to Kelvin. But how? Alternatively, maybe the user is mistaken, but I need to handle it. Wait, the function's parameters don't allow Kelvin. So perhaps I should inform the user that the function can't provide Kelvin. But the user is asking for it. Wait, maybe the function can take Kelvin as a parameter? Let me check again. The enum for unit is [\"celsius\", \"fahrenheit\"], so no. So the function can't return Kelvin. Therefore, I need to call the function with celsius, get the temperature, then convert it to Kelvin. But how? Wait, the function's response would be in celsius or fahrenheit. So maybe the user is expecting the answer in Kelvin, but the function can't provide that. So I need to call the function with celsius, then convert the result to Kelvin. But the function's output is in the specified unit. So if I call get_weather with unit celsius, the temperature is in celsius. Then I can convert that to Kelvin by adding 273.15. But the user is asking for the temperature in Kelvin. So maybe I should call the function with celsius, get the temperature, then convert it to Kelvin and present that. But the function's parameters don't allow Kelvin. So the correct approach is to call the function with celsius, then convert the result. But the user is asking for Kelvin. So the answer would be to call the function with celsius, then add 273.15 to the temperature. But the function's response is in celsius. So the assistant would need to do that conversion. However, the function's parameters don't allow Kelvin, so the assistant can't directly get it. Therefore, the correct step is to call the function with celsius, then convert the result to Kelvin. But the user is asking for the temperature in Kelvin. So the assistant should call the function with celsius, then convert it. But the function's output is in celsius. So the assistant would need to do that conversion. But the user is asking for Kelvin. So the assistant should call the function with celsius, then add 273.15 to the temperature. But the function's parameters don't allow Kelvin. Therefore, the assistant must call the function with celsius, then convert. But the user is asking for Kelvin. So the answer would be to call the function with celsius, then convert. But the assistant can't do that unless it's allowed. Wait, the function's parameters are fixed. So the assistant can't choose Kelvin. Therefore, the assistant must call the function with celsius, then convert the result to Kelvin. But the assistant can't do that unless it's allowed. Wait, the assistant is supposed to call the function, then use the result. So the assistant would call get_weather with city Paris and unit celsius. Then, the response would be in celsius. Then, the assistant would convert that to Kelvin. But the user is asking for Kelvin. So the assistant needs to do that. But the function's parameters don't allow Kelvin. Therefore, the correct approach is to call the function with celsius, then convert. But the assistant can't do that unless it's allowed. Wait, the assistant is allowed to do that. The function returns the temperature in celsius, then the assistant can convert it to Kelvin. So the steps are: call get_weather with Paris and celsius, then add 273.15 to the temperature. But the user is asking for Kelvin. So the assistant should do that. Therefore, the first step is to call the function with celsius. So the tool call would be get_weather with city Paris and unit celsius. Then, the assistant would take the temperature from the response, add 273.15, and present it in Kelvin. But the user is asking for the temperature in Kelvin. So the assistant must do that. Therefore, the correct tool call is to get_weather with Paris and celsius. Then, the assistant would process the result. So the answer is to call the function with celsius, then convert. But the user is asking for Kelvin. So the assistant must do that. Therefore, the tool call is get_weather with city Paris and unit celsius.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-93337073250aadaa",
+      "object": "chat.completion",
+      "created": 1796068057,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-93f1bc89ca561cf5",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-97e3797ff10c0cbf",
+      "object": "chat.completion",
+      "created": 1796068085,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-83c9cdbfa8b40869",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-96fdcd9586fe8850",
+      "object": "chat.completion",
+      "created": 1796068113,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-bb3cf45cb10964d2",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b44edbbb3da41161",
+      "object": "chat.completion",
+      "created": 1796068141,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-80a731e470882b73",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-bc466eb42b787678",
+      "object": "chat.completion",
+      "created": 1796068169,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-9bab27b2ccaba7eb",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-a38ed0737b94d968",
+      "object": "chat.completion",
+      "created": 1796068197,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b31fabc6b7735e4a",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-9345e7945a3d958c",
+      "object": "chat.completion",
+      "created": 1796068225,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-8a36d8f861f3c89f",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-98db8a8a780f67a8",
+      "object": "chat.completion",
+      "created": 1796068254,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-8b5f2cd52fad235b",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3-4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b91b4c0c74bcc8c1",
+      "object": "chat.completion",
+      "created": 1796068282,
+      "model": "qwen3-4b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b4cb84bf1faa77bf",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+                }
+              }
+            ],
+            "reasoning": "\nOkay, the user is asking for the weather in Paris and wants the temperature in Kelvin. Let me check the tools provided. The available function is get_weather, which requires the city and unit. The unit has to be either celsius or fahrenheit. But the user wants Kelvin. Wait, Kelvin isn't listed in the enum. Hmm, maybe I need to convert it. Wait, the function's parameters specify that the unit must be one of the two. So maybe the function can't directly take Kelvin. But the user specifically asked for Kelvin. What should I do?\n\nWait, maybe the function can accept Kelvin even though it's not in the enum? But the strict parameter is set to true, so the function will enforce the enum values. So I can't use Kelvin directly. But the user wants Kelvin. Maybe I need to convert the temperature from Celsius to Kelvin. But how?\n\nAlternatively, maybe the user made a mistake and actually wants Celsius or Fahrenheit. But the user explicitly said Kelvin. Wait, perhaps the function's unit parameter is a mistake, but according to the tool definition, it's only celsius or fahrenheit. So I need to check if there's a way to handle this. Since the function doesn't support Kelvin, maybe I should inform the user that the available units are Celsius and Fahrenheit. But the user is asking for Kelvin. Maybe I can call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters don't allow that. Wait, the function's unit is required, so I have to choose between celsius or fahrenheit. But the user wants Kelvin. So perhaps the correct approach is to call the function with Celsius, get the temperature, then convert it to Kelvin in the answer. But the function's parameters don't allow that. Wait, the user's query is in Kelvin, but the function can't handle that. So maybe the assistant should call the function with Celsius and then convert it to Kelvin in the response. But the function's parameters are strict. So the assistant has to choose between celsius or fahrenheit. Since the user asked for Kelvin, maybe the assistant should call the function with Celsius and then convert it to Kelvin. But the function's unit is required. So the assistant has to pick one. Alternatively, maybe the assistant can't handle Kelvin and has to inform the user. But the user is expecting an answer. So perhaps the assistant should proceed by calling the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the function's unit is required, so the assistant has to choose between celsius or fahrenheit. The user wants Kelvin, but the function can't provide that. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed with either celsius or fahrenheit. Let me check the function's parameters again. The unit is an enum with celsius and fahrenheit. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters don't allow that. Wait, the assistant can't change the unit in the function call. So the assistant has to call the function with either celsius or fahrenheit. But the user wants Kelvin. So maybe the assistant should call the function with Celsius, then in the response, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct approach is to call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should call the function with Celsius, then in the response, convert it. But the function's parameters don't allow that. So the assistant has to make the function call with Celsius. Therefore, the assistant should call get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. But the user's query is in Kelvin. So the assistant should proceed with that. Therefore, the function call is get_weather with city Paris and unit celsius. Then, in the answer, convert the temperature to Kelvin. But the user might not know that. So the assistant should explain that the temperature is in Celsius, then convert it to Kelvin. Alternatively, maybe the assistant can't do that and has to inform the user that the function doesn't support Kelvin. But the user is asking for Kelvin. So the assistant has to proceed with the function call, even though the unit is not supported. Wait, but the function's parameters are strict. So the assistant can't use Kelvin. Therefore, the assistant should call the function with Celsius, then in the answer, convert the temperature to Kelvin. But the function's parameters are strict. So the assistant has to proceed. Therefore, the correct function call is get_weather with city Paris and unit celsius. Then, in the response, convert the temperature to Kelvin. So the assistant should make that function call.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-35c93672",
+      "usage": {
+        "prompt_tokens": 206,
+        "total_tokens": 1291,
+        "completion_tokens": 1085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1051
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

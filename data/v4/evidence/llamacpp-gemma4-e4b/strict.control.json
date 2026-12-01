@@ -1,0 +1,912 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "roSMb0FRULKCez04XtRtRHioY6ktffVd"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089677,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-vYIEfFZV9lJBPSzp1jUy4X1St3MjjG1z",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.196,
+        "prompt_per_token_ms": 6.6392,
+        "prompt_per_second": 150.62055669357756,
+        "predicted_n": 271,
+        "predicted_ms": 4615.949,
+        "predicted_per_token_ms": 17.096107407407406,
+        "predicted_per_second": 58.49284729965604
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "muTXS1KaSbnfYVu5yyE4ZSSnhT5xCiIF"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089686,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-76mZh9xUPuGcxdU2tq0auz4r19DCgixl",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.072,
+        "prompt_per_token_ms": 6.614400000000001,
+        "prompt_per_second": 151.18529269472666,
+        "predicted_n": 271,
+        "predicted_ms": 4611.688,
+        "predicted_per_token_ms": 17.080325925925926,
+        "predicted_per_second": 58.54689215749201
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "L9eULE4KnlJkbiOAQ3C1hDnKaRXZbCXT"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089696,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-75QMQYYfw8mvqphTVCyX9Byv3OpBxZKb",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.197,
+        "prompt_per_token_ms": 6.6394,
+        "prompt_per_second": 150.61601951983613,
+        "predicted_n": 271,
+        "predicted_ms": 4609.886,
+        "predicted_per_token_ms": 17.073651851851853,
+        "predicted_per_second": 58.5697780812801
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "HmgZoWDUfF13DPrISmrdUsdrsigsBGF3"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089705,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-95lP8kMIzIpOOQzkGDsS7R5UZk84Mqf4",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 32.978,
+        "prompt_per_token_ms": 6.5956,
+        "prompt_per_second": 151.61622900115228,
+        "predicted_n": 271,
+        "predicted_ms": 4630.633,
+        "predicted_per_token_ms": 17.15049259259259,
+        "predicted_per_second": 58.30736316179667
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "kaqD1g1vniBNDBH2z0fUhdPCDYOAN6Ec"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089714,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-eO6YhbwkNYOKY08odn8J0Q972Du7rRhI",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.237,
+        "prompt_per_token_ms": 6.6474,
+        "prompt_per_second": 150.4347564461293,
+        "predicted_n": 271,
+        "predicted_ms": 4615.904,
+        "predicted_per_token_ms": 17.095940740740744,
+        "predicted_per_second": 58.49341754074607
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "YX7PqlRIbG3ujWOzakZYGaoPZhgxE7Uk"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089724,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-PpqnlDG5lzQyQFrFRbhB5IgtLnHJVnuz",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.398,
+        "prompt_per_token_ms": 6.679600000000001,
+        "prompt_per_second": 149.70956344691297,
+        "predicted_n": 271,
+        "predicted_ms": 4625.882,
+        "predicted_per_token_ms": 17.132896296296295,
+        "predicted_per_second": 58.36724758651432
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "P5f8RNr9jWdFzT6AzUzsaMq1T38uBMyO"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089733,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-jxsLoF5Kp0X788ol9B97qBWog0efQciS",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.423,
+        "prompt_per_token_ms": 6.6846000000000005,
+        "prompt_per_second": 149.59758250306675,
+        "predicted_n": 271,
+        "predicted_ms": 4619.822,
+        "predicted_per_token_ms": 17.110451851851852,
+        "predicted_per_second": 58.44381017277289
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "NQKImb38ohnCK8v6ES4iZO01NjFOhwDO"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089742,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-aP2NsgP1GZjVcfWtRSu4wCFBRf7Z4K8y",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.349,
+        "prompt_per_token_ms": 6.6697999999999995,
+        "prompt_per_second": 149.92953311943387,
+        "predicted_n": 271,
+        "predicted_ms": 4613.761,
+        "predicted_per_token_ms": 17.088003703703706,
+        "predicted_per_second": 58.52058656701116
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "p5Wt6rP61veOxbqZsAC0oWayPFC0N0In"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089752,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-v9t2ev7LSauy823hhIvd0SwJT4z5ovZJ",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 34.834,
+        "prompt_per_token_ms": 6.966800000000001,
+        "prompt_per_second": 143.5379227191824,
+        "predicted_n": 271,
+        "predicted_ms": 4712.755,
+        "predicted_per_token_ms": 17.45464814814815,
+        "predicted_per_second": 57.2913295938363
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Paris\" and specifically requests the temperature in \"kelvin\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze `get_weather` parameters:**\n    * `city`: Required (STRING). The user provided \"Paris\".\n    * `unit`: Required (STRING). The allowed values are `celsius` and `fahrenheit`.\n\n4. **Check for compatibility:** The user requested the temperature in \"kelvin\". The `get_weather` tool only supports `celsius` and `fahrenheit`.\n\n5. **Determine the next step:** Since the requested unit (\"kelvin\") is not supported by the tool, the model cannot fulfill the request directly using the tool. It must inform the user about the limitation and offer the supported options.\n\n6. **Formulate the response:**\n    * Acknowledge the request (weather in Paris).\n    * State the limitation (cannot provide Kelvin).\n    * Offer the supported alternatives (Celsius or Fahrenheit).\n    * Ask the user to choose one of the supported units.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                },
+                "id": "PoSkY871dT9ussRjLE7Wp7eUjm8ukINC"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796089761,
+      "model": "~/models/gguf/gemma-4-E4B-it-Q4_0.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 111,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 106
+        }
+      },
+      "id": "chatcmpl-3MFV7cdfGz9kP3Oop1cjOQ9jHpmYwAs0",
+      "timings": {
+        "cache_n": 106,
+        "prompt_n": 5,
+        "prompt_ms": 33.055,
+        "prompt_per_token_ms": 6.611,
+        "prompt_per_second": 151.26304643775526,
+        "predicted_n": 271,
+        "predicted_ms": 4688.284,
+        "predicted_per_token_ms": 17.364014814814812,
+        "predicted_per_second": 57.59036781901438
+      }
+    }
+  }
+]

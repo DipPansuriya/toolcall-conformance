@@ -1,0 +1,1352 @@
+[
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "HKPQh0JeRgUiw2SlQcTrybnPxBHeb7Gw"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088212,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-FUGjmMaIhxUgB2JF8kwN5csxT4jHtIZV",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.776,
+        "prompt_per_token_ms": 11.776,
+        "prompt_per_second": 84.91847826086956,
+        "predicted_n": 69,
+        "predicted_ms": 796.07,
+        "predicted_per_token_ms": 11.706911764705882,
+        "predicted_per_second": 85.41962390242064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "zJF5PnyroDrIINTHvitNypV6ewDe8pA4"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088213,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-LwxKsuPtEwgqQktvRYcJzxzyQ5tJp64W",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.853,
+        "prompt_per_token_ms": 11.853,
+        "prompt_per_second": 84.3668269636379,
+        "predicted_n": 69,
+        "predicted_ms": 780.388,
+        "predicted_per_token_ms": 11.47629411764706,
+        "predicted_per_second": 87.13614253422656
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "Y57U1DDCJWJeTN5vDoGIrkZw409Q5oZG"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088214,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-muZlOucgV4NOjIpeT0t6k7ORAVMyygwf",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.728,
+        "prompt_per_token_ms": 11.728,
+        "prompt_per_second": 85.26603001364256,
+        "predicted_n": 69,
+        "predicted_ms": 764.249,
+        "predicted_per_token_ms": 11.238955882352942,
+        "predicted_per_second": 88.97623680240339
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "hTw8S1sGtDaDwPYRato9pQi9DSVoUP8U"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088215,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-0omWeOwodWpiuPw05asAeeia2p3kTskg",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.906,
+        "prompt_per_token_ms": 11.906,
+        "prompt_per_second": 83.99126490844952,
+        "predicted_n": 69,
+        "predicted_ms": 757.823,
+        "predicted_per_token_ms": 11.144455882352942,
+        "predicted_per_second": 89.73071548369474
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "SM1xnnHtvRj7UXPw7s6fgAWGfMuWWPBD"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088216,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-cxONuBuyiOZgVFQ0ElTcdZZE5EwrVuYV",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.825,
+        "prompt_per_token_ms": 11.825,
+        "prompt_per_second": 84.56659619450318,
+        "predicted_n": 69,
+        "predicted_ms": 757.657,
+        "predicted_per_token_ms": 11.142014705882353,
+        "predicted_per_second": 89.7503751697668
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "pEHxH2Nx8SFeB3qvZR1g7XfyKEfyVF11"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088217,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-P62JfkcelMJLn7QNtchcKEP8o39fXUxr",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 10.924,
+        "prompt_per_token_ms": 10.924,
+        "prompt_per_second": 91.54155986818016,
+        "predicted_n": 69,
+        "predicted_ms": 755.906,
+        "predicted_per_token_ms": 11.116264705882353,
+        "predicted_per_second": 89.95827523528058
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "9DYFs6YBAwT6MyJrrxWdnyN7Um1KXSEq"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088218,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-uAUq8UtPl9GClPCrXUikx8eB8rpbocNU",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.591,
+        "prompt_per_token_ms": 11.591,
+        "prompt_per_second": 86.2738331464067,
+        "predicted_n": 69,
+        "predicted_ms": 768.042,
+        "predicted_per_token_ms": 11.294735294117647,
+        "predicted_per_second": 88.53682480905992
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "Du8CVVzWle42vg517p09UzRrd3gfuJPp"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088219,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-WiIBmzAnE42tcKx0hqD7irb96os0veFT",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.905,
+        "prompt_per_token_ms": 11.905,
+        "prompt_per_second": 83.99832003359933,
+        "predicted_n": 69,
+        "predicted_ms": 751.548,
+        "predicted_per_token_ms": 11.052176470588236,
+        "predicted_per_second": 90.4799161197954
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "dgrI8qkO93UpIFLfLDFmmHX08qSYXOd7"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088220,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-QTNh4THnJMsvHPlFXH4TsbGoi6QM7qqJ",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.231,
+        "prompt_per_token_ms": 11.231,
+        "prompt_per_second": 89.03926631644555,
+        "predicted_n": 69,
+        "predicted_ms": 777.043,
+        "predicted_per_token_ms": 11.427102941176472,
+        "predicted_per_second": 87.51124455145984
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "local",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Meeting\", \"start\": \"2026-01-31T09:30\", \"duration_minutes\": 60, \"attendees\": [{\"name\": \"John Doe\", \"email\": \"johndoe@example.com\"}], \"priority\": \"high\"}"
+                },
+                "id": "MU1o78LciWZPRgXgSdKPkWXwOFD2sqyv"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796088221,
+      "model": "~/.lmstudio/models/ollama-import/llama3.2-3b/llama3.2-3b-q4_k_m.gguf",
+      "system_fingerprint": "b12774-171527522",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 455,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 454
+        }
+      },
+      "id": "chatcmpl-dYAEdrScKyDgThlRwci99CfsC6gIy5It",
+      "timings": {
+        "cache_n": 454,
+        "prompt_n": 1,
+        "prompt_ms": 11.812,
+        "prompt_per_token_ms": 11.812,
+        "prompt_per_second": 84.65966813410091,
+        "predicted_n": 69,
+        "predicted_ms": 772.184,
+        "predicted_per_token_ms": 11.355647058823529,
+        "predicted_per_second": 88.06191270474395
+      }
+    }
+  }
+]

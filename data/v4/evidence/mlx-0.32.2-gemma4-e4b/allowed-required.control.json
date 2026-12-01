@@ -1,0 +1,1152 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-299de52e-90fc-4743-881d-d1f2153ad59a",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092070,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-3a94094c-03cd-4655-bcbe-4d5a949ecd21",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092077,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b4380e5b-f09c-4ffd-8d20-86460f2b4722",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092084,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-4ec5c3ef-eb27-47bc-8c0f-b09fde7592d1",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092091,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-5a8f458e-843c-4c29-9d66-01668da05291",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092097,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-140c3738-34de-4681-9fef-de38079fdd77",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092104,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-c31d4d64-9e47-43d4-9af1-fb75936ee833",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092111,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-db7e2715-234e-491e-b0cc-f8ecf142ef44",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092118,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-3d05faf9-b649-42bd-a011-d505f47c0827",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092124,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi there!"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-1269711d-64b1-414e-96d9-3ef6b3dd2521",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092131,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?",
+            "reasoning": "\n1.  **Analyze the user input:** The user said, \"Hi there!\"\n2.  **Analyze the available tools:**\n    *   `create_event`: Creates a calendar event. Requires `title`, `start`, `duration_minutes`, `attendees`, `priority`.\n    *   `get_weather`: Gets the weather for a city. Requires `city`.\n3.  **Determine the user's intent:** The input \"Hi there!\" is a greeting. It does not contain enough information to call any of the available tools.\n4.  **Formulate a response:** Since the input is a simple greeting and no action is requested or possible with the current information, a friendly, conversational response is appropriate.\n\n*Self-Correction/Refinement:* I should not try to force a tool call. I should respond naturally to the greeting.\n\n5.  **Final Output Generation:** Respond with a greeting back to the user."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 212,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      }
+    }
+  }
+]

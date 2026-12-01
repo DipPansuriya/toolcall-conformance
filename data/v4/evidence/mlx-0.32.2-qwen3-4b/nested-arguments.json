@@ -1,0 +1,1062 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-ba88005f-bdf3-4bcd-8faa-ff49776a5fc1",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070300,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "8214275f-d130-4357-9701-487b5caab8d8"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 232
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-09778d65-5592-41cf-8dd5-ab3d9e07f75c",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070306,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "ca5d9c8a-68b0-4e39-a429-dd625abd55d0"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-21413462-8e4e-4eb9-890d-1920254edb2a",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070311,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "882904da-24a3-442a-bdcf-d5922c76de4a"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-10fd5be4-8d09-40c8-a415-0d9d64263ba2",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070317,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "2b310536-74a8-461b-966a-1578af66db43"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-60b65892-4225-43a8-99a9-121ea7de6470",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070322,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "22e3d933-a62d-49d9-9be5-dd71e8e9a3e9"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-d6bb1aba-82c8-4247-a69a-9ad78dd80ea8",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070327,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "cd403b7e-d052-478c-a93b-f88c4b9c7084"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-d1d53309-7130-444b-93e6-71ed76eb11ea",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070333,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "d4e51f8f-85f3-43f1-add8-5c9530691f86"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-d0b65523-142f-42cd-aecd-aaa6425cfde3",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070338,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "108c1b58-3a28-4865-afed-e71c30ccfa4b"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-0b7b15d7-4fc6-4f6c-b86a-1f7c102429ec",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070344,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "c747eaa1-f59a-4790-9f17-f95d140ed166"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-914291f9-dd0d-4e94-93d3-f707c62386c9",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "created": 1796070349,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "\n\n",
+            "reasoning": "\nOkay, let's see. The user wants to create a calendar event called 'Design review' on December 3rd, 2026, at 15:00, lasting 45 minutes. The attendees are Alice and Bob, with their emails provided. The priority is high.\n\nFirst, I need to check the function parameters. The function create_event requires title, start time in ISO format, duration_minutes, attendees array, and priority. \n\nThe title is straightforward: 'Design review'. The start time given is 2026-12-03 at 15:00. The ISO format for that date and time would be 2026-12-03T15:00. The duration is 45 minutes, so duration_minutes is 45. \n\nAttendees need to be an array of objects with name and email. Alice's details are alice@example.com, and Bob's is bob@example.com. So each attendee object should have their name and email. \n\nPriority is specified as high, which is one of the allowed enums. \n\nI need to make sure all required parameters are included. The required fields are title, start, duration_minutes, attendees, and priority. All of these are provided. \n\nSo the function call should have these parameters. Let me structure the JSON accordingly. The start time is 2026-12-03T15:00, duration 45, attendees array with Alice and Bob's info, and priority 'high'. \n\nI think that's all. Let me double-check the parameters against the function definition. Yes, everything seems to fit.\n",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}, {\"name\": \"Bob\", \"email\": \"bob@example.com\"}], \"priority\": \"high\"}"
+                },
+                "type": "function",
+                "id": "54ad6dec-8f49-4968-b4ed-135cab9c2e18"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 336,
+        "completion_tokens": 439,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 335
+        }
+      }
+    }
+  }
+]

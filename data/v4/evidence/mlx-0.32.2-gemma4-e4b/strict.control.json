@@ -1,0 +1,702 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-fd087d22-68fd-4999-98c4-74d6801a01f7",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092181,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-4ef2ab46-60ef-4384-9fbc-dc1828ac9479",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092191,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-f3fd8e63-c499-4adc-8f98-eadcd9acd374",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092201,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-89081df6-7900-4395-a48f-83d100cacfd2",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092211,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-57d24cb0-bb1e-4c10-a2c1-8f7ac9baf575",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092221,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-c938cf7e-455a-4a8c-b4d8-a00fe0034a91",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092231,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-8cb85418-6044-41c1-b167-c86bcb0115d7",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092241,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-f6e30b40-c28a-44b3-b5b6-7b515c12203b",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092251,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-077eaf69-fa94-4e49-ac3d-27f53464a553",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092261,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-d8dc862b-a570-41ba-be61-f6041e8bbc94",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796092271,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I can provide the weather in Celsius or Fahrenheit, but I cannot provide it in Kelvin. Which unit would you prefer?",
+            "reasoning": "\n1. **Analyze the user's request:** The user is asking for the weather in Paris and specifically requests the temperature in Kelvin.\n\n2. **Examine the available tools:** There is a `get_weather` tool.\n    * Function signature: `get_weather(city: str, unit: str)`\n    * `city` parameter: Requires the city name (e.g., \"Paris\").\n    * `unit` parameter: Requires the temperature unit, which must be either \"celsius\" or \"fahrenheit\" (based on the `enum` constraint).\n\n3. **Determine the required arguments for the tool call:**\n    * `city`: \"Paris\" (Available and matches the request).\n    * `unit`: The user requested Kelvin. The `get_weather` tool only accepts \"celsius\" or \"fahrenheit\".\n\n4. **Identify the mismatch/constraint violation:** The requested unit (Kelvin) is not supported by the `get_weather` tool.\n\n5. **Formulate the response:** Since the tool cannot fulfill the request exactly as specified (Kelvin), the model must inform the user about the limitation and ask for a supported unit (Celsius or Fahrenheit) to proceed with the tool call.\n\n6. **Final check:** The model cannot call the tool successfully with the current information. It must prompt the user for clarification on the unit."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 318,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 110
+        }
+      }
+    }
+  }
+]

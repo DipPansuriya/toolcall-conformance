@@ -1,0 +1,1272 @@
+[
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-veb89dycrulllkcxpnhrq",
+      "object": "chat.completion",
+      "created": 1796093347,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "WyOGxhlZeev1hLbi0osxk8E6kANSfQmS",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-u5biyfg7fhez2royuzcih",
+      "object": "chat.completion",
+      "created": 1796093349,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "8ajEDxBmAS8H8F5r3QeM61KytC781agf",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-jkm1a2jqq3m6u8gdpg0chl",
+      "object": "chat.completion",
+      "created": 1796093351,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "MQ49J9pCukQMd62Dv7QwUV8il5sg6i2j",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-lql0cmae8fh6mqra58oef3",
+      "object": "chat.completion",
+      "created": 1796093354,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "YrnKagQolnT6mBHFKh937ARWHRnAKgin",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-hrdykjig77qsgvp7us1qlo",
+      "object": "chat.completion",
+      "created": 1796093356,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "kEHJXifw1BpiQa0kNH745SAYkqpCJ7B7",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-28vhkaadyfeile3ojxb7zgl",
+      "object": "chat.completion",
+      "created": 1796093358,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "l6v448iGIwOVtedOa5LAf2l4oXwVrOSX",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-49htobsfq0gk8wu2ui5kg",
+      "object": "chat.completion",
+      "created": 1796093360,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "Jd8iH86MKiig5htJ6cOj5pj5V9lOHRcw",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-mb92y53mkos56ark6e6edr",
+      "object": "chat.completion",
+      "created": 1796093363,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "ajFSrYVJRFABBoSrDCNMdlGmWJ7iXg75",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-hzshndnycog4ortzv0dvpq",
+      "object": "chat.completion",
+      "created": 1796093365,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "oWibgndgWLGttG0rqlfgj2lswI4IlTKV",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss-20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-myq3g1iphmjpxjhprewm",
+      "object": "chat.completion",
+      "created": 1796093367,
+      "model": "gpt-oss-20b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to create a calendar event using the function create_event. The user wants an event titled \"Design review\" on 2026-12-03 at 15:00 for 45 minutes with Alice. We need to provide start time in ISO 8601 format. That would be \"2026-12-03T15:00\". Duration_minutes is 45. Attendees array includes Alice. Priority default? Not specified, maybe normal.\n\nWe should call the function create_event with appropriate arguments.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "IoGlH7rEVHsqol4eWESXkfebTYo0Pf67",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"title\":\"Design review\",\"start\":\"2026-12-03T15:00\",\"duration_minutes\":45,\"attendees\":[{\"name\":\"Alice\",\"email\":\"alice@example.com\"}],\"priority\":\"normal\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 165,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "gpt-oss-20b"
+    }
+  }
+]

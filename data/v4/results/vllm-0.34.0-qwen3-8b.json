@@ -1,0 +1,314 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.3.0"
+  },
+  "model": "qwen3-8b",
+  "base_url": "https://<modal-endpoint>/v1",
+  "runs": 10,
+  "controls": true,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 18,
+    "server_problems": [
+      "choice-none",
+      "allowed-tools",
+      "allowed-required",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [],
+    "inconclusive_passes": [
+      "strict"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 35.61,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 33.55,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 41.95,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 41.42,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 47.77,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 24.52,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 53.09,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 59.64,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 66.61,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<tool_call>'",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 81.26,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 35.15,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 115.29,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 31.87,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 76.81,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 74.67,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 916.78,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":{\"message\":\"Invalid value for `function`: `None` in `tool_choice`! Correct usage: `{\\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"my_function\\\"}}` (parameter=tool_choice.function)\",\"type\":\"BadRequestError\",\"param\":\"tool_choice.function\",\"code\":400}}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 33.23,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":{\"message\":\"Invalid value for `function`: `None` in `tool_choice`! Correct usage: `{\\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"my_function\\\"}}` (parameter=tool_choice.function)\",\"type\":\"BadRequestError\",\"param\":\"tool_choice.function\",\"code\":400}}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 32.86,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 123.52,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 40.01,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 42.14,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 9.57,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":{\"message\":\"Invalid value for `function`: `None` in `tool_choice`! Correct usage: `{\\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"my_function\\\"}}` (parameter=tool_choice.function)\",\"type\":\"BadRequestError\",\"param\":\"tool_choice.function\",\"code\":400}}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 75.84,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "config": {
+    "name": "vllm-0.34.0-qwen3-8b",
+    "server": "vllm",
+    "version": "0.34.0",
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "NVIDIA L40S (Modal)",
+    "weights": "BF16"
+  }
+}

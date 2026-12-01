@@ -1,0 +1,792 @@
+[
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-d23165d7-561c-492a-a2d0-4f96311f1490",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091781,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "f1aa1075-9a8e-4637-b17a-55bd2070a47c"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "24e36fd0-dd0e-4a10-83a1-43d6e6b3c968"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 73
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-e4fe8a74-3dbb-40ee-87fe-c2d2b395a02a",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091790,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "9e4bb6c7-d59b-4f5e-80e2-21d3df22f37c"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "b9f7c4b0-9e47-4ad6-ae20-81ca19ce4d8e"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-d802f6fa-468c-4ddd-a0f1-0475e20d6f6f",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091800,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "fb2eb3be-ed43-48e3-8c68-bc99cdb3d89f"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "e9c1f290-1c3d-4441-a39d-7bed9544a4bc"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-ec9a4eb5-5ec6-407f-a353-dd48d84b4acb",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091809,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "67d38eb3-865d-4f7b-a439-447d34dbaa36"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "bf264c42-13d0-4b6b-b8cf-a5963f61eb6f"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-1573df26-5df0-41f8-8dc8-21788ed27daa",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091819,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "23b95910-fd59-4462-b7fc-6a7a73e7e137"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "60640352-ff8e-4b4e-b0c6-8750ea1906d5"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-5211f4af-bba6-42db-a474-be48b6d9b468",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091829,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "18056040-12cc-46f7-ae9a-4d694a4fce31"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "3e81211f-08a9-43ca-9488-d68645685a2d"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-2c934f22-63e2-4f74-bf06-c59f127bab01",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091838,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "f102ee46-70e1-442b-ab6e-7a015bcec57d"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "4cab0734-04bc-4556-81a5-50507396adef"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-f6d4cb63-18a4-4f37-ab32-61d72ca5e53d",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091848,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "40389790-8acb-479c-80c5-c7ec8c5d7664"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "051683ba-61ac-4692-b0b4-bd268eebf544"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-045cad13-ceb5-42dd-82de-bf015d1701c3",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091858,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "c649ee20-578f-4447-a6cf-2fa85b16f858"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "f8c9f585-2570-4973-9c60-af4ca2ede440"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris and in Tokyo right now? Check both cities."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, for example Paris"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-b28127c2-836e-4ebe-b2ea-7d504e4cf3f8",
+      "system_fingerprint": "0.32.2-0.32.5-macOS-26.7.3-arm64-arm-64bit-Mach-O-applegpu_g16s",
+      "object": "chat.completion",
+      "model": "mlx-community/gemma-4-e4b-it-4bit",
+      "created": 1796091867,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning": "\n1.  **Analyze the Request:** The user is asking for the current weather in two cities: Paris and Tokyo.\n\n2.  **Examine Available Tools:** I have one tool: `get_weather`.\n    *   `get_weather` takes one argument: `city` (a string).\n    *   It returns the current weather for that city.\n\n3.  **Determine Necessary Actions:** To fulfill the request (\"weather in Paris and in Tokyo\"), I need to call `get_weather` twice, once for each city.\n\n4.  **Construct the First Tool Call (Paris):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Paris\"`\n    *   Call: `get_weather{city: \"Paris\"}`\n\n5.  **Construct the Second Tool Call (Tokyo):**\n    *   Tool: `get_weather`\n    *   Argument: `city=\"Tokyo\"`\n    *   Call: `get_weather{city: \"Tokyo\"}`\n\n6.  **Format the Output:** The response must be a list of tool calls (since both are needed concurrently to answer the user's question).\n\n7.  **Final Output Generation:** Combine the two calls into the required JSON array format.",
+            "tool_calls": [
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "type": "function",
+                "id": "8c0eb996-b34f-490e-9a83-90bbacce84f8"
+              },
+              {
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Tokyo\"}"
+                },
+                "type": "function",
+                "id": "5c5dfc2f-c2c1-4add-b1cd-ff3df8e2f740"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 305,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      }
+    }
+  }
+]

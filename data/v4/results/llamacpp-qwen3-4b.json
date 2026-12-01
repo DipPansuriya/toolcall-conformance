@@ -1,0 +1,315 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.3.0"
+  },
+  "model": "local",
+  "base_url": "http://localhost:8080/v1",
+  "runs": 10,
+  "controls": true,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 19,
+    "server_problems": [
+      "choice-none",
+      "parallel-off",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [],
+    "inconclusive_passes": [
+      "strict"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 9.57,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 9.35,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 24.52,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 24.55,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 24.15,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 11.78,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 41.2,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 35.59,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 18.81,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<tool_call>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 47.17,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 22.99,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 80.53,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 9.36,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 33.25,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 48.87,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored parallel_tool_calls false and returned 2 tool calls",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 278.82,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 35.15,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 13.38,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 107.0,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 12.95,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 24.27,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 0.02,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 500: {\"error\":{\"code\":500,\"message\":\"Failed to parse tools: Unsupported tool type: {\\\"type\\\":\\\"custom\\\",\\\"custom\\\":{\\\"name\\\":\\\"run_sql\\\",\\\"description\\\":\\\"Run a SQL query; the input is the query\\\"}}; tools = [\\n  {\\n    \\\"type\\\": \\\"custom\\\",\\n    \\\"custom\\\": {\\n      \\\"name\\\": \\\"run_sql\\\",\\n      \\\"description\\\": \\\"Run a SQL query; the input is the query\\\"\\n    }\\n  }\\n]\",\"type\":\"server_error\"}}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 33.37,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "config": {
+    "name": "llamacpp-qwen3-4b",
+    "server": "llamacpp",
+    "url": "http://localhost:8080/v1",
+    "model": "local",
+    "command": [
+      "llama-server",
+      "-hf",
+      "ggml-org/Qwen3-4B-GGUF:Q4_K_M",
+      "--jinja",
+      "--port",
+      "8080",
+      "-c",
+      "16384"
+    ]
+  }
+}

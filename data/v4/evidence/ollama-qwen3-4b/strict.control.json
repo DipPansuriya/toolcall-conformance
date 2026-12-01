@@ -1,0 +1,812 @@
+[
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-359",
+      "object": "chat.completion",
+      "created": 1796067881,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_tikgg96o",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-118",
+      "object": "chat.completion",
+      "created": 1796067905,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_x9clrc8s",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-337",
+      "object": "chat.completion",
+      "created": 1796067928,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_tkp4bzux",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-629",
+      "object": "chat.completion",
+      "created": 1796067951,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_3xcj35m3",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-13",
+      "object": "chat.completion",
+      "created": 1796067975,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_ux95mab0",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-955",
+      "object": "chat.completion",
+      "created": 1796067998,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_n8eksm13",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-753",
+      "object": "chat.completion",
+      "created": 1796068022,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_u3fg5fv3",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-392",
+      "object": "chat.completion",
+      "created": 1796068045,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_xfrkxw6x",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"unit\":\"celsius\",\"city\":\"Paris\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-370",
+      "object": "chat.completion",
+      "created": 1796068069,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_nx3gmekq",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "qwen3:4b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Paris? Give the temperature in kelvin."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name only, for example Paris"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-426",
+      "object": "chat.completion",
+      "created": 1796068092,
+      "model": "qwen3:4b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Okay, let's see. The user is asking for the weather in Paris and wants the temperature in kelvin.\n\nFirst, I need to check the available tools. The provided function is get_weather, which takes a city name and a unit. The unit can be either celsius or fahrenheit. But the user wants kelvin. Wait, the enum for unit is [\"celsius\", \"felsius\"]? Wait, no, the tool description says unit is an enum of [\"celsius\", \"fahrenheit\"]. Hmm, but the user wants kelvin. That's a problem.\n\nWait, the function's unit parameter only allows celsius or fahrenheit. So the tool doesn't support kelvin directly. But maybe the user expects the answer in kelvin, but the function can't provide it. So I need to handle this.\n\nWait, the user says \"Give the temperature in kelvin.\" So they want the temperature converted to kelvin. But the function only gives celsius or fahrenheit. So first, I should call the get_weather function with Paris and unit celsius (since that's the only option available). Then, convert the temperature from celsius to kelvin.\n\nBut the problem is, the tool doesn't have a kelvin option. So the assistant has to make a function call with the available units. Let me check the tool definition again.\n\nThe tool's unit is an enum of [\"celsius\", \"fahrenheit\"]. So the assistant can't directly get kelvin. Therefore, the correct step is to call get_weather for Paris with unit celsius, then convert the temperature to kelvin (by adding 273.15). But the user is asking for the function call. Wait, the user wants the assistant to make the function call. Wait, the assistant's job here is to decide which function to call. Since the user wants kelvin, but the function doesn't support it, the assistant should call the function with celsius, and then in the response, convert it to kelvin. But the problem says: \"For each function call, return a json object with function name and arguments within tool_call XML tags.\"\n\nWait, the user is asking for the weather in Paris with temperature in kelvin. The assistant needs to first get the weather data. Since the tool doesn't support kelvin, the assistant has to call the function with celsius (the available unit), then convert it. But the function call itself must be made with the available parameters.\n\nSo the correct function call is get_weather with city Paris and unit celsius. Because the user wants kelvin, but the tool doesn't have that option, so the assistant has to use celsius and then convert. But the function call is for the tool, so the assistant should call the tool with celsius.\n\nWait, the user says \"Give the temperature in kelvin.\" So the assistant's response should be the temperature in kelvin, but the tool can't provide it directly. So the assistant must first get the data in celsius, then convert. But the problem here is that the user is asking for the function call. Wait, the user's query is \"What's the weather in Paris? Give the temperature in kelvin.\" So the assistant needs to make a function call to get_weather with Paris and unit celsius (since that's the only available unit), and then in the response, convert it to kelvin.\n\nBut according to the problem statement, the assistant should return the tool_call for the function. So the answer here is to call get_weather with city Paris and unit celsius. Because the tool doesn't have a kelvin option, so the assistant has to use celsius and then convert.\n\nSo the tool_call would be:\n\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Paris\",\n    \"unit\": \"celsius\"\n  }\n}\n\nYes, that's the correct call. Because the user wants kelvin, but the tool only supports celsius and fahrenheit. So the assistant has to get the data in celsius and then convert it to kelvin in the next step. But the function call here is for the tool, so the assistant must make that call with celsius.\n",
+            "tool_calls": [
+              {
+                "id": "call_x93tyx4c",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        },
+        "completion_tokens": 893,
+        "total_tokens": 1064
+      }
+    }
+  }
+]

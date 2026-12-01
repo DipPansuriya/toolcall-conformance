@@ -1,0 +1,503 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.3.0"
+  },
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "base_url": "http://localhost:8092/v1",
+  "runs": 10,
+  "controls": true,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 0,
+    "server_problems": [
+      "single",
+      "streaming",
+      "parallel",
+      "parallel-streaming",
+      "tool-result",
+      "no-tool",
+      "choice-required",
+      "choice-named",
+      "choice-none",
+      "nested-arguments",
+      "unicode",
+      "structured-output",
+      "choice-auto",
+      "no-tools-given",
+      "parallel-off",
+      "allowed-tools",
+      "allowed-required",
+      "tool-name",
+      "strict",
+      "no-parameters",
+      "result-parts",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [],
+    "inconclusive_passes": []
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 5.88,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 4.99,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 6.23,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 6.06,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 11.88,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 5.64,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 11.08,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 11.18,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 10.0,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 12.07,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 6.57,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 44.38,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "response_format json_schema was not enforced; content is not JSON: '<|channel|>analysis<|message|>The user says: \"Extract the person: Maria is 34 years old and speaks P'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 5.19,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 31.68,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 12.25,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 29.86,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 11.17,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 6.92,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 31.27,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 4.75,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "the tool call came back as plain text in 'content'; the server did not parse it",
+          "count": 10
+        },
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 12.04,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "'content' contains raw template markup '<|channel|>'",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 0.03,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 404: {\"error\": \"'dict object' has no attribute 'function'\"}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 31.06,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "config": {
+    "name": "mlx-0.32.2-gpt-oss-20b",
+    "server": "mlx",
+    "url": "http://localhost:8092/v1",
+    "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "command": [
+      "~/oss/mlxrel-venv/bin/mlx_lm.server",
+      "--model",
+      "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "--port",
+      "8092"
+    ]
+  }
+}

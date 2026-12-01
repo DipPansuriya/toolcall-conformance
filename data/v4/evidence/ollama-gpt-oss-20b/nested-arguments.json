@@ -1,0 +1,1072 @@
+[
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-566",
+      "object": "chat.completion",
+      "created": 1796092418,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_owzrgmnf",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-323",
+      "object": "chat.completion",
+      "created": 1796092422,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_wz0ufq8l",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-614",
+      "object": "chat.completion",
+      "created": 1796092426,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_fm5ypu8q",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-686",
+      "object": "chat.completion",
+      "created": 1796092430,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_aptt2v0p",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-773",
+      "object": "chat.completion",
+      "created": 1796092434,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_lc0g4gws",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-352",
+      "object": "chat.completion",
+      "created": 1796092439,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_kpmk1fat",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-125",
+      "object": "chat.completion",
+      "created": 1796092443,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_74ifdx6q",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-567",
+      "object": "chat.completion",
+      "created": 1796092447,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_8api54u8",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-203",
+      "object": "chat.completion",
+      "created": 1796092451,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_0f0t54sk",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  },
+  {
+    "request": {
+      "model": "gpt-oss:20b",
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Create a calendar event titled 'Design review' on 2026-12-03 at 15:00 for 45 minutes with Alice (alice@example.com) and Bob (bob@example.com). It is high priority."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "create_event",
+            "description": "Create a calendar event",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "Start time, ISO 8601, for example 2026-01-31T09:30"
+                },
+                "duration_minutes": {
+                  "type": "integer"
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "start",
+                "duration_minutes",
+                "attendees",
+                "priority"
+              ]
+            }
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "response": {
+      "id": "chatcmpl-775",
+      "object": "chat.completion",
+      "created": 1796092455,
+      "model": "gpt-oss:20b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to call the function create_event with appropriate arguments. The event title: 'Design review'. Start: 2026-12-03T15:00. Duration: 45 minutes. Attendees: Alice and Bob with emails. Priority: high. Let's format attendees as array of objects? The function signature says attendees: any[]. Likely each attendee is an object with name and email? But not specified. We can just provide array of objects with name and email. Let's do:\n\nattendees: [\n  { name: \"Alice\", email: \"alice@example.com\" },\n  { name: \"Bob\", email: \"bob@example.com\" }\n]\n\nPriority: \"high\". Duration_minutes: 45. Start: \"2026-12-03T15:00\". Title: \"Design review\".\n\nLet's call function.",
+            "tool_calls": [
+              {
+                "id": "call_xzxt8i4t",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_event",
+                  "arguments": "{\"attendees\":[{\"email\":\"alice@example.com\",\"name\":\"Alice\"},{\"email\":\"bob@example.com\",\"name\":\"Bob\"}],\"duration_minutes\":45,\"priority\":\"high\",\"start\":\"2026-12-03T15:00\",\"title\":\"Design review\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        },
+        "completion_tokens": 242,
+        "total_tokens": 451
+      }
+    }
+  }
+]

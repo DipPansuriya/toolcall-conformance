@@ -1,0 +1,360 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.3.0"
+  },
+  "model": "llama3.2-3b",
+  "base_url": "http://localhost:1234/v1",
+  "runs": 10,
+  "controls": true,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 11,
+    "server_problems": [
+      "choice-named",
+      "allowed-tools",
+      "allowed-required",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [
+      "parallel",
+      "parallel-streaming",
+      "tool-result",
+      "no-tool",
+      "nested-arguments",
+      "structured-output",
+      "result-parts"
+    ],
+    "inconclusive_passes": [
+      "choice-required",
+      "parallel-off",
+      "strict"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 2.14,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 1.91,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 2.1,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "expected calls for Paris and Tokyo, got 1 call(s): ['paris']",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 2.08,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "expected calls for Paris and Tokyo, got 1 call(s): ['paris']",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 2.08,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "called the tool again instead of using the result",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 1.92,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "called a tool although none was needed",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 3.82,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 8.07,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":\"Invalid tool_choice type: 'object'. Supported string values: none, auto, required\"}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 20.97,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 7.37,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "arguments don't match the request: {\"title\": \"Design review\", \"start\": \"2026-12-03T15:00\", \"duration_minutes\": 45, \"attendees\": [{\"name\": \"Alice\", \"email\": \"alice@example.com\"}], \"priority\": \"hig",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 2.38,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 7.16,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "extracted the wrong values: {\n    \"name\": \"\",\n    \"age\": 34,\n    \"languages\": [\"Portuguese\", \"English\"]\n}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 1.93,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 18.32,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 4.18,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 7.07,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":\"Invalid tool_choice type: 'object'. Supported string values: none, auto, required\"}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 7.75,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":\"Invalid tool_choice type: 'object'. Supported string values: none, auto, required\"}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 2.33,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 5.86,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 1.53,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 2.16,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "called the tool again instead of using the result",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 0.05,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"error\":\"[\\n  {\\n    \\\"received\\\": \\\"custom\\\",\\n    \\\"code\\\": \\\"invalid_literal\\\",\\n    \\\"expected\\\": \\\"function\\\",\\n    \\\"path\\\": [\\n      0,\\n      \\\"type\\\"\\n    ],\\n    \\\"message\\\": \\\"Invalid literal value, expected \\\\\\\"function\\\\\\\"\\\"\\n  },\\n  {\\n    \\\"code\\\": \\\"invalid_type\\\",\\n    \\\"expected\\\": \\\"object\\\",\\n    \\\"received\\\": \\\"undefined\\\",\\n    \\\"path\\\": [\\n      0,\\n      \\\"function\\\"\\n    ],\\n    \\\"message\\\": \\\"Required\\\"\\n  }\\n]\"}",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 18.47,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "config": {
+    "name": "lmstudio-llama3.2-3b",
+    "server": "lmstudio",
+    "url": "http://localhost:1234/v1",
+    "model": "llama3.2-3b",
+    "command": []
+  }
+}

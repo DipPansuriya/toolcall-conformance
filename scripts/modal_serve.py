@@ -1,7 +1,7 @@
-"""Serve Qwen3-8B with vLLM or SGLang on Modal for llm-toolcall-check runs.
+"""Serve Qwen3-8B or Qwen3-4B with vLLM or SGLang on Modal for llm-toolcall-check runs.
 
-  ENGINE=vllm   modal serve serve.py
-  ENGINE=sglang modal serve serve.py
+  ENGINE=vllm   SIZE=8b modal serve serve.py
+  ENGINE=sglang SIZE=4b modal serve serve.py
 """
 
 import os
@@ -10,8 +10,11 @@ import subprocess
 import modal
 
 ENGINE = os.environ.get("ENGINE", "vllm")
-MODEL = "Qwen/Qwen3-8B"
-REVISION = "9c925d64d72725edaf899c6cb9c377fd0709d9c5"
+SIZE = os.environ.get("SIZE", "8b")
+MODEL, REVISION = {
+    "8b": ("Qwen/Qwen3-8B", "9c925d64d72725edaf899c6cb9c377fd0709d9c5"),
+    "4b": ("Qwen/Qwen3-4B", "1cfa9a7208912126459214e8b04321603b3df60c"),
+}[SIZE]
 PORT = 8000
 
 IMAGES = {
@@ -21,7 +24,7 @@ IMAGES = {
 COMMANDS = {
     "vllm": [
         "vllm", "serve", MODEL, "--revision", REVISION,
-        "--served-model-name", "qwen3-8b",
+        "--served-model-name", f"qwen3-{SIZE}",
         "--host", "0.0.0.0", "--port", str(PORT),
         "--max-model-len", "16384",
         "--enable-auto-tool-choice", "--tool-call-parser", "hermes",
@@ -30,7 +33,7 @@ COMMANDS = {
     "sglang": [
         "python3", "-m", "sglang.launch_server",
         "--model-path", MODEL, "--revision", REVISION,
-        "--served-model-name", "qwen3-8b",
+        "--served-model-name", f"qwen3-{SIZE}",
         "--host", "0.0.0.0", "--port", str(PORT),
         "--context-length", "16384",
         "--tool-call-parser", "qwen", "--reasoning-parser", "qwen3",
@@ -44,10 +47,10 @@ image = (
         "ln -sf $(command -v python3) /usr/local/bin/python",
         "python --version",
     )
-    .env({"HF_HOME": "/hf", "ENGINE": ENGINE})
+    .env({"HF_HOME": "/hf", "ENGINE": ENGINE, "SIZE": SIZE})
 )
 hf_cache = modal.Volume.from_name("hf-cache", create_if_missing=True)
-app = modal.App(f"ltc-{ENGINE}")
+app = modal.App(f"ltc-{ENGINE}-{SIZE}")
 
 
 @app.function(

@@ -1,0 +1,324 @@
+{
+  "tool": {
+    "name": "llm-toolcall-check",
+    "version": "0.3.0"
+  },
+  "model": "qwen3-8b",
+  "base_url": "https://<modal-endpoint>/v1",
+  "runs": 10,
+  "controls": true,
+  "request_adjustments": [],
+  "summary": {
+    "checks": 23,
+    "passed": 16,
+    "server_problems": [
+      "parallel-off",
+      "allowed-tools",
+      "allowed-required",
+      "custom-tool",
+      "legacy-functions"
+    ],
+    "model_problems": [
+      "choice-required",
+      "choice-named"
+    ],
+    "inconclusive_passes": [
+      "strict"
+    ]
+  },
+  "results": [
+    {
+      "id": "single",
+      "title": "One tool call",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 38.09,
+      "problems": []
+    },
+    {
+      "id": "streaming",
+      "title": "One tool call, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 30.7,
+      "problems": []
+    },
+    {
+      "id": "parallel",
+      "title": "Two tool calls in one reply",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 39.3,
+      "problems": []
+    },
+    {
+      "id": "parallel-streaming",
+      "title": "Two tool calls, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 38.8,
+      "problems": []
+    },
+    {
+      "id": "tool-result",
+      "title": "Answer from a tool result",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 40.78,
+      "problems": []
+    },
+    {
+      "id": "no-tool",
+      "title": "No tool call when none is needed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 21.31,
+      "problems": []
+    },
+    {
+      "id": "choice-required",
+      "title": "tool_choice 'required'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 42.51,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "get_weather arguments don't match the schema: $ is missing required 'city'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-named",
+      "title": "tool_choice naming a function",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 51.71,
+      "problems": [
+        {
+          "kind": "model",
+          "text": "get_weather arguments don't match the schema: $ is missing required 'city'",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-none",
+      "title": "tool_choice 'none'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 120.48,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "nested-arguments",
+      "title": "Nested arguments (objects, arrays, enums)",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 86.53,
+      "problems": []
+    },
+    {
+      "id": "unicode",
+      "title": "Non-ASCII arguments, streamed",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 33.82,
+      "problems": []
+    },
+    {
+      "id": "structured-output",
+      "title": "response_format json_schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 111.77,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "choice-auto",
+      "title": "tool_choice 'auto'",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 31.2,
+      "problems": []
+    },
+    {
+      "id": "no-tools-given",
+      "title": "No tool calls when the request has no tools",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 86.48,
+      "problems": []
+    },
+    {
+      "id": "parallel-off",
+      "title": "parallel_tool_calls false",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 77.97,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored parallel_tool_calls false and returned 2 tool calls",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "allowed-tools",
+      "title": "tool_choice allowed_tools, mode 'auto'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 833.54,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"object\":\"error\",\"message\":\"3 validation errors:\\n  {'type': 'missing', 'loc': ('body', 'tool_choice', 'ToolChoice', 'function'), 'msg': 'Field required', 'input': {'type': 'allowed_tools', 'allowed_tools': {'mode': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'get_weather'}}]}}}\\n  {'type': 'literal_error', 'loc': ('body', 'tool_choice', 'ToolChoice', 'type'), 'msg': \\\"Input should be 'function'\\\", 'input': 'allowed_tools', 'ctx': {'expected': \\\"'function'\\\"}}\\n  {'type': 'liter",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 1
+      }
+    },
+    {
+      "id": "allowed-required",
+      "title": "tool_choice allowed_tools, mode 'required'",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 33.57,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"object\":\"error\",\"message\":\"3 validation errors:\\n  {'type': 'missing', 'loc': ('body', 'tool_choice', 'ToolChoice', 'function'), 'msg': 'Field required', 'input': {'type': 'allowed_tools', 'allowed_tools': {'mode': 'required', 'tools': [{'type': 'function', 'function': {'name': 'get_weather'}}]}}}\\n  {'type': 'literal_error', 'loc': ('body', 'tool_choice', 'ToolChoice', 'type'), 'msg': \\\"Input should be 'function'\\\", 'input': 'allowed_tools', 'ctx': {'expected': \\\"'function'\\\"}}\\n  {'type': 'l",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 10
+      }
+    },
+    {
+      "id": "tool-name",
+      "title": "Tool name with dashes",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 31.97,
+      "problems": []
+    },
+    {
+      "id": "strict",
+      "title": "strict: true function schema",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 175.85,
+      "problems": [],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "no-parameters",
+      "title": "Tool without parameters",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 37.94,
+      "problems": []
+    },
+    {
+      "id": "result-parts",
+      "title": "Tool result as content parts",
+      "status": "pass",
+      "runs": 10,
+      "passed": 10,
+      "seconds": 40.57,
+      "problems": []
+    },
+    {
+      "id": "custom-tool",
+      "title": "Custom tool named in tool_choice",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 5.57,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "request failed with HTTP 400: {\"object\":\"error\",\"message\":\"4 validation errors:\\n  {'type': 'missing', 'loc': ('body', 'tools', 0, 'function'), 'msg': 'Field required', 'input': {'type': 'custom', 'custom': {'name': 'run_sql', 'description': 'Run a SQL query; the input is the query'}}}\\n  {'type': 'missing', 'loc': ('body', 'tool_choice', 'ToolChoice', 'function'), 'msg': 'Field required', 'input': {'type': 'custom', 'custom': {'name': 'run_sql'}}}\\n  {'type': 'literal_error', 'loc': ('body', 'tool_choice', 'ToolChoice', 'ty",
+          "count": 10
+        }
+      ],
+      "control": {
+        "runs": 10,
+        "positive": 0
+      }
+    },
+    {
+      "id": "legacy-functions",
+      "title": "Deprecated functions and function_call",
+      "status": "fail",
+      "runs": 10,
+      "passed": 0,
+      "seconds": 86.33,
+      "problems": [
+        {
+          "kind": "server",
+          "text": "ignored function_call naming get_weather and answered in text",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "config": {
+    "name": "sglang-0.5.23-qwen3-8b",
+    "server": "sglang",
+    "version": "0.5.23",
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "NVIDIA L40S (Modal)",
+    "weights": "BF16"
+  }
+}
