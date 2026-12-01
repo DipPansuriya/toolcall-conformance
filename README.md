@@ -13,6 +13,7 @@ Ollama, LM Studio, mlx-lm), with OpenAI's API as the reference.
 - `scripts/run_local.py`: runs the checker against the local servers (llama.cpp, Ollama, LM Studio,
   mlx-lm).
 - `scripts/modal_serve.py`: launches vLLM or SGLang on a Modal L40S GPU.
+- `scripts/pin_artifacts.py`: records model-file hashes, revisions and digests (`data/v4/artifacts.json`).
 - `scripts/merge_rerun.py`: merges a targeted re-run into a result file and records why.
 - `scripts/taxonomy.py`: the analysis for the superseded v3 data (run from `data/v3`).
 

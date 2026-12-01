@@ -3,12 +3,13 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage{accsupp}
 \newcommand{\taubench}{\BeginAccSupp{ActualText=tau}$\tau$\EndAccSupp{}-bench}
 \usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{enumitem}
 \usepackage[numbers]{natbib}
@@ -39,14 +40,15 @@ structured arguments, streaming and tool results. Each check runs ten times, and
 demonstrates that the server enforced a constraint or only that the model never tested it. An attribution rule
 separates failures caused by the server from failures caused by the model. We evaluate six widely used servers
 (vLLM, SGLang, llama.cpp, Ollama, LM Studio and mlx-lm) with four model families, plus a matched comparison that
-serves the same 16-bit Qwen3-4B weights on all six. OpenAI's API, tested with gpt-5-mini, passes all 23 checks;
+serves the same 16-bit Qwen3-4B weights on all six. OpenAI's API, tested with gpt-5-mini, passes all 23 checks, and its controls demonstrate enforcement in 14 of 17
+constraint passes across both OpenAI models;
 gpt-4.1-mini passes 22, the exception being custom tools, which OpenAI documents for GPT-5 models only. Every open
 configuration fails between 3 and 23 checks for reasons attributable to the server. Excluding one configuration with
 an unsupported output format, 107 of 414 configuration--check combinations fail; 67 of these failures (63\%) are
 silent, with the server returning HTTP 200 while ignoring options such as \code{tool\_choice},
 \code{parallel\_tool\_calls} or \code{strict}, and only 28 (26\%) are explicit rejections. 44 failures concern
 features OpenAI introduced in 2023 or 2024, so the gaps are not limited to recent additions. The differences persist
-when model and weights are held fixed, and serving OpenAI's own open-weight model, gpt-oss-20b, does not remove them.
+when the model checkpoint is held fixed, and serving OpenAI's own open-weight model, gpt-oss-20b, does not remove them.
 We release the checker, every request and response, and the scripts that produce our tables and figure.
 \end{abstract}
 
@@ -72,23 +74,26 @@ API, and several list unsupported fields explicitly (Table~\ref{tab:claims}). We
 parity''. Instead we define a \emph{tool-calling profile}: the subset of the documented Chat Completions contract that
 covers tool definitions, tool selection (\code{tool\_choice} in all its forms and \code{allowed\_tools}),
 \code{parallel\_tool\_calls}, structured arguments and output (\code{strict}, \code{response\_format}), streaming of
-tool calls, and tool results. A server \emph{conforms} on an option in the profile if it either honors the option or
-rejects the request with a client error. Accepting an option and not honoring it is the outcome we care about most,
-because neither the developer nor the end user can see it.
+tool calls, and tool results. A server \emph{conforms} on a check if it honors the requested behavior; every other
+outcome is a failure. Failures differ in how they are handled, however. A server that rejects an unsupported option
+with a client error handles it \emph{transparently}: the option is not supported, but the developer is told. A server
+that accepts the option and does not honor it fails \emph{silently}, which is the outcome we care about most, because
+neither the developer nor the end user can see it. We count both as failures and report them separately
+(\S\ref{sec:categories}).
 
 \paragraph{Research questions.}
 \begin{itemize}[leftmargin=3.2em]
   \item[\textbf{RQ1}] To what extent do open inference servers conform to the documented OpenAI tool-calling
         profile?
   \item[\textbf{RQ2}] Which deviations originate in the serving layer rather than in the model, and do they persist
-        when model, weights and precision are held fixed across servers?
+        when the model checkpoint and its precision are held fixed across servers?
   \item[\textbf{RQ3}] How often do servers accept a tool-calling option and silently fail to honor it, and how many
         apparent passes actually demonstrate enforcement?
 \end{itemize}
 
 \begin{table}[t]
 \centering\small
-\begin{tabular}{lp{0.8\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.8\linewidth}}
 \toprule
 Server & Documented claim (accessed November 2026) \\
 \midrule
@@ -225,8 +230,8 @@ categories:
         calls a tool the application meant to withhold. Nothing signals the problem.
   \item[\C] \emph{Crash}: HTTP 5xx on a valid request. The client sees an error but is told the server failed, so it
         may retry a request that can never succeed.
-  \item[\R] \emph{Clear rejection}: HTTP 4xx (or 501) naming the unsupported option. This is non-conformance on the
-        profile, but the safest kind: the developer learns about the gap on the first request.
+  \item[\R] \emph{Clear rejection}: HTTP 4xx (or 501) naming the unsupported option. The option is not supported, but the
+        handling is transparent: the developer learns about the gap on the first request.
 \end{itemize}
 We order the categories \B, \Sx, \C, \R\ by their typical impact on an application that trusts the API, and use this
 order to pick a combination's category when its runs fail in different ways. The order is an engineering judgment,
@@ -246,10 +251,10 @@ precision these servers are normally deployed with; GPU rental cost kept us from
 Local servers use 4-bit weights for the same reason they are popular: they fit on a laptop.
 
 Because the main set varies model size, precision and hardware between servers, its totals are not a ranking. The
-\emph{matched set} removes these differences: the same Qwen3-4B revision, at 16-bit precision (BF16 or F16, converted
-from the same checkpoint), on all six servers. Hardware still differs between the GPU and local servers, but the
-model, weights and chat template are identical, so a difference between two servers in the matched set reflects the
-servers. Comparing each local server's 4-bit and 16-bit Qwen3-4B results also shows whether quantization changes the
+\emph{matched set} reduces these differences: the same Qwen3-4B revision, at 16-bit precision (BF16 or F16, converted
+from the same checkpoint), on all six servers. The checkpoint, nominal precision and chat template are fixed; the
+16-bit format (BF16 versus F16) and the hardware (GPU versus laptop) still differ. The matched set therefore removes
+the model, its size and quantization as explanations, but does not isolate the server implementation completely. Comparing each local server's 4-bit and 16-bit Qwen3-4B results also shows whether quantization changes the
 outcome.
 
 We used each server's recommended tool-calling configuration: \code{-{}-jinja} for llama.cpp;
@@ -305,7 +310,7 @@ they are not a ranking.
 them above: 15 on Llama 3.2 3B (for example, calling a tool when none is needed), 6 on gpt-oss-20b (one call where
 two were requested), 3 on Gemma 4 E4B (answering the \code{strict} check in text), and 4 on Qwen3 (two replies cut
 off at the token limit during reasoning, two calls missing a required argument). These are exactly the failures that
-a model benchmark should see, and the attribution rule keeps them out of the server counts. Section~\ref{sec:matched} compares the servers on identical weights.
+a model benchmark should see, and the attribution rule keeps them out of the server counts. Section~\ref{sec:matched} compares the servers on the same checkpoint.
 
 \begin{table}[t]
 \centering\small
@@ -401,7 +406,8 @@ model reason). The 12 checks not shown have no server-attributed failure on any 
 
 Some patterns are worth stating plainly:
 \begin{itemize}
-  \item \code{parallel\_tool\_calls: false} is silently ignored by five of six servers. Only vLLM enforces it, as
+  \item \code{parallel\_tool\_calls: false} is silently ignored, on at least one model, by five of six servers. vLLM enforces it on both
+        models, with conclusive controls, as
         its documentation states (Table~\ref{tab:claims}).
   \item The deprecated \code{functions}/\code{function\_call} interface is silently ignored by every server on every
         model: the request succeeds, but the function is never called. OpenAI still honors it.
@@ -419,8 +425,10 @@ Table~\ref{tab:matched} holds model, weights and precision fixed: Qwen3-4B, 16-b
 servers still differ: from 4 to 9 failures out of 23, with the same split as in the main set. Every server fails
 \code{custom-tool} (by rejection or worse) and \code{legacy-functions}. Beyond these, vLLM rejects
 \code{allowed\_tools} and leaks markup under \code{tool\_choice: "none"}; SGLang rejects \code{allowed\_tools} and
-ignores \code{parallel\_tool\_calls}; and mlx-lm and Ollama silently ignore every form of \code{tool\_choice}. Since the model and its weights are identical, these differences
-can only come from the servers.
+ignores \code{parallel\_tool\_calls}; and mlx-lm and Ollama silently ignore every form of \code{tool\_choice}. With the model, its size and quantization fixed, the
+remaining explanations are the servers and, to a lesser extent, the 16-bit format and the hardware; the failures
+in the table are request-handling behaviors (rejections, ignored options, leaked markup), which a floating-point
+format or a GPU is not expected to cause.
 
 \begin{table}[t]
 \centering\small
@@ -483,7 +491,8 @@ and every other check gives the same result as the release (8 server failures in
 answered a \code{json\_schema} \code{response\_format} for Gemma 4 E4B with HTTP 501, \emph{``structured output is
 unavailable''}. After the \code{gemma4:e4b} tag was re-downloaded, the same server version answers the same request
 with HTTP 200 and the content \code{Maria}: neither JSON nor the requested schema. The server did not change; the
-model package did, and the failure went from the safest category to a silent one. Applications cannot rely on a
+model package did, and the failure went from the safest category to a silent one. We did not record the manifest
+digest of the earlier package; the digest used for all results in this paper is in our artifact record. Applications cannot rely on a
 rejection they once observed.
 
 \paragraph{Lost call for a tool without \code{parameters} (Ollama).} OpenAI's schema makes \code{parameters}
@@ -540,6 +549,10 @@ the server you deploy with the model you deploy.
         through constrained decoding. We release every request and response so that others can re-label them.
   \item \emph{Versions.} Servers change quickly. All results are tied to the versions in Table~\ref{tab:setup}; the
         suite can be re-run in minutes.
+  \item \emph{Prompts.} Each check uses one fixed prompt, and ten runs at temperature 0 test repeatability, not
+        prompt sensitivity. A different prompt can change whether a model attempts a forbidden call, and so whether a
+        silent gap is exposed. Our conclusions apply to the tested prompts and configurations; the controls report how
+        often a prompt did expose the gap.
   \item \emph{Configuration.} We used each server's documented tool-calling flags. Other flags or chat templates may
         change individual results. Model packages also change: the same Ollama version behaved differently after a
         model tag was updated (\S\ref{sec:cases}).
@@ -591,7 +604,7 @@ leaked or misparsed tool calls a security concern as well as a correctness one. 
 \section{Conclusion}
 ``OpenAI-compatible'' currently means compatible for text and partly compatible for tools. On the tool-calling
 profile, every open configuration we tested fails at least 3 of 23 checks, while OpenAI's API passes all of them
-(RQ1). The failures follow the server: they persist when model, weights and precision are identical, and serving
+(RQ1). The failures follow the server: they persist when the checkpoint and its 16-bit precision are held fixed, and serving
 OpenAI's own open-weight model does not remove them (RQ2). Two out of three failures are silent, 41\% concern
 features that OpenAI shipped in 2023 or 2024, and because more than a third of the passes on constraint checks cannot demonstrate
 enforcement, our counts are lower bounds (RQ3). The fixes are mostly small: reject what is not implemented, and test
@@ -602,7 +615,10 @@ close the gap.
 The checker is available as \code{llm-toolcall-check} (version 0.3.0, which adds the control probes) on PyPI and at
 \url{https://github.com/DipPansuriya/llm-toolcall-check}. Raw request/response pairs for every check, run and control
 probe, result files, and the scripts that produce every table and figure are in the \code{data/v4} and
-\code{scripts} directories of \url{https://github.com/DipPansuriya/toolcall-conformance}.
+\code{scripts} directories of \url{https://github.com/DipPansuriya/toolcall-conformance}. Because a model tag can
+change while the server version stays the same (\S\ref{sec:cases}), \code{data/v4/artifacts.json} pins every model
+artifact: SHA-256 hashes of all model and tokenizer files (which carry the chat templates), Hugging Face revisions,
+Ollama manifest and layer digests, LM Studio engine versions, and the digests that the vLLM and SGLang Docker image tags resolved to when recorded.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

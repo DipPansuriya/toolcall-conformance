@@ -9,6 +9,11 @@ Checker: `llm-toolcall-check` 0.3.0, 23 checks, 10 runs per check (`-n 10`), con
 - `evidence/<config>/<check>.json` and `<check>.control.json`: every request and response for each
   check and control probe. Local file paths that servers echo back are shortened to `~/`.
 - `analysis.json`: every number in the paper, written by `scripts/analyze.py`.
+- `artifacts.json`: the exact model artifacts and server builds, written by `scripts/pin_artifacts.py`:
+  SHA-256 of every model and tokenizer file (these carry the chat templates), Hugging Face revisions,
+  Ollama manifest and layer digests, LM Studio app and engine versions, the mlx-lm PR commit, and the
+  digests the vLLM/SGLang Docker tags resolved to when recorded. No model file was modified after
+  the runs started.
 - `run.log`, `gpu.log`: progress logs of the local and GPU runs (GPU endpoint URLs redacted).
 
 Main set: the default-precision local configurations plus vLLM and SGLang with Qwen3-4B and
