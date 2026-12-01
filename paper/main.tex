@@ -40,12 +40,12 @@ structured arguments, streaming and tool results. Each check runs ten times, and
 demonstrates that the server enforced a constraint or only that the model never tested it. An attribution rule
 separates failures caused by the server from failures caused by the model. We evaluate six widely used servers
 (vLLM, SGLang, llama.cpp, Ollama, LM Studio and mlx-lm) with four model families, plus a matched comparison that
-serves the same 16-bit Qwen3-4B weights on all six. OpenAI's API, tested with gpt-5-mini, passes all 23 checks, and its controls demonstrate enforcement in 14 of 17
+serves the same Qwen3-4B checkpoint at nominal 16-bit precision on all six (BF16 or F16, on different hardware). OpenAI's API, tested with gpt-5-mini, passes all 23 checks, and its controls demonstrate enforcement in 14 of 17
 constraint passes across both OpenAI models;
 gpt-4.1-mini passes 22, the exception being custom tools, which OpenAI documents for GPT-5 models only. Every open
 configuration fails between 3 and 23 checks for reasons attributable to the server. Excluding one configuration with
 an unsupported output format, 107 of 414 configuration--check combinations fail; 67 of these failures (63\%) are
-silent, with the server returning HTTP 200 while ignoring options such as \code{tool\_choice},
+silent, with the server returning a successful response while ignoring options such as \code{tool\_choice},
 \code{parallel\_tool\_calls} or \code{strict}, and only 28 (26\%) are explicit rejections. 44 failures concern
 features OpenAI introduced in 2023 or 2024, so the gaps are not limited to recent additions. The differences persist
 when the model checkpoint is held fixed, and serving OpenAI's own open-weight model, gpt-oss-20b, does not remove them.
@@ -86,7 +86,7 @@ neither the developer nor the end user can see it. We count both as failures and
   \item[\textbf{RQ1}] To what extent do open inference servers conform to the documented OpenAI tool-calling
         profile?
   \item[\textbf{RQ2}] Which deviations originate in the serving layer rather than in the model, and do they persist
-        when the model checkpoint and its precision are held fixed across servers?
+        when the same model checkpoint is served at nominal 16-bit precision on every server?
   \item[\textbf{RQ3}] How often do servers accept a tool-calling option and silently fail to honor it, and how many
         apparent passes actually demonstrate enforcement?
 \end{itemize}
@@ -124,7 +124,7 @@ because it is invisible to a client that has not read the documentation.}
         \code{functions} interface, with \emph{control probes} that show whether a pass demonstrates enforcement
         (\S\ref{sec:method}).
   \item An attribution rule that labels each failure as a \emph{server} problem or a \emph{model} problem
-        (\S\ref{sec:attribution}), and a matched experiment that holds model, weights and precision fixed across
+        (\S\ref{sec:attribution}), and a matched experiment that serves the same checkpoint at nominal 16-bit precision across
         all six servers.
   \item A measurement of six servers and four model families against OpenAI's API, with ten runs per check, showing
         that most server failures are silent (\S\ref{sec:results}).
@@ -218,14 +218,15 @@ failures are reported in the released data.
 
 \subsection{Failure categories and their impact}
 \label{sec:categories}
-We describe every server failure on two separate axes. \emph{Conformance} is binary: a server that does not honor a
-valid request option, and does not reject it, fails. \emph{Observable behavior} describes what the client sees, in four
+We describe every server failure on two separate axes. \emph{Conformance} is binary: a server conforms only when it
+honors the requested behavior. Rejecting a valid request with a client error is therefore a conformance failure, but
+represents transparent handling; accepting an option without honoring it is a silent failure. \emph{Observable behavior} describes what the client sees, in four
 categories:
 \begin{itemize}
   \item[\B] \emph{Broken output}: the response is malformed for the contract, e.g.\ a tool call returned as text in
         \code{content}, leaked template markup, a lost call, or the wrong tool type. A client either shows raw
         markup to a user or silently loses an action.
-  \item[\Sx] \emph{Silently ignored}: HTTP 200 and a well-formed response, but the option had no effect. Under
+  \item[\Sx] \emph{Silently ignored}: a successful (2xx) HTTP status and a well-formed response, but the option had no effect. Under
         \code{tool\_choice: "none"} the model calls a tool that may have side effects; under \code{allowed\_tools} it
         calls a tool the application meant to withhold. Nothing signals the problem.
   \item[\C] \emph{Crash}: HTTP 5xx on a valid request. The client sees an error but is told the server failed, so it
@@ -345,7 +346,8 @@ result files by \code{scripts/analyze.py}.}
 \subsection{RQ3: Most failures are silent}
 Of the 107 failures, 67 (63\%) are silently ignored options, 7 (7\%) are broken output, 5 (5\%) are crashes and 28
 (26\%) are clear rejections. In other words, in more than two of every three failures (74 of 107) the server returns
-HTTP 200 and a response that is wrong for the request, and only about one in four tells the client that something
+a successful HTTP status and a response that is wrong for the request (the released raw exchanges for these 74
+failures contain no HTTP error), and only about one in four tells the client that something
 is unsupported. Figure~\ref{fig:categories} shows the split per server.
 
 Silent failures are not limited to recent additions to the API. 44 of the 107 failures (41\%) concern features that
@@ -421,7 +423,7 @@ Some patterns are worth stating plainly:
 
 \subsection{RQ2: The matched comparison}
 \label{sec:matched}
-Table~\ref{tab:matched} holds model, weights and precision fixed: Qwen3-4B, 16-bit, on all six servers. The
+Table~\ref{tab:matched} serves the same Qwen3-4B checkpoint at nominal 16-bit precision on all six servers (BF16 or F16; hardware differs). The
 servers still differ: from 4 to 9 failures out of 23, with the same split as in the main set. Every server fails
 \code{custom-tool} (by rejection or worse) and \code{legacy-functions}. Beyond these, vLLM rejects
 \code{allowed\_tools} and leaks markup under \code{tool\_choice: "none"}; SGLang rejects \code{allowed\_tools} and
@@ -490,7 +492,7 @@ and every other check gives the same result as the release (8 server failures in
 \paragraph{A model update turns a rejection into a silent failure (Ollama).} In our earlier runs, Ollama 0.40.19
 answered a \code{json\_schema} \code{response\_format} for Gemma 4 E4B with HTTP 501, \emph{``structured output is
 unavailable''}. After the \code{gemma4:e4b} tag was re-downloaded, the same server version answers the same request
-with HTTP 200 and the content \code{Maria}: neither JSON nor the requested schema. The server did not change; the
+with a successful (2xx) response and the content \code{Maria}: neither JSON nor the requested schema. The server did not change; the
 model package did, and the failure went from the safest category to a silent one. We did not record the manifest
 digest of the earlier package; the digest used for all results in this paper is in our artifact record. Applications cannot rely on a
 rejection they once observed.
@@ -582,7 +584,7 @@ Method & Tool-acceptance probe, coding-agent episodes, constrained-decoding base
 black-box checks, 10 runs each, with control probes \\
 Stacks & Ollama (primary) and llama.cpp; one probe on vLLM and SGLang & vLLM, SGLang, llama.cpp, Ollama, LM Studio,
 mlx-lm \\
-Attribution & Harness- and stack-level confounds & Per-failure server/model rule; matched model and precision \\
+Attribution & Harness- and stack-level confounds & Per-failure server/model rule; matched checkpoint at nominal 16-bit precision \\
 Reference & Hosted model as an anchor for agent results & OpenAI API as the contract reference \\
 Artifact & Evaluation checklist & Reusable checker (PyPI), raw evidence, analysis scripts \\
 \bottomrule
@@ -604,7 +606,7 @@ leaked or misparsed tool calls a security concern as well as a correctness one. 
 \section{Conclusion}
 ``OpenAI-compatible'' currently means compatible for text and partly compatible for tools. On the tool-calling
 profile, every open configuration we tested fails at least 3 of 23 checks, while OpenAI's API passes all of them
-(RQ1). The failures follow the server: they persist when the checkpoint and its 16-bit precision are held fixed, and serving
+(RQ1). The failures follow the server: they persist when the same checkpoint is served at nominal 16-bit precision on every server (BF16/F16 and hardware still differ), and serving
 OpenAI's own open-weight model does not remove them (RQ2). Two out of three failures are silent, 41\% concern
 features that OpenAI shipped in 2023 or 2024, and because more than a third of the passes on constraint checks cannot demonstrate
 enforcement, our counts are lower bounds (RQ3). The fixes are mostly small: reject what is not implemented, and test
